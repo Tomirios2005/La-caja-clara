@@ -1,11 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { AdSlot } from "@/components/ad-slot";
+import { Reading } from "@/components/reading";
 import { Shell } from "@/components/shell";
 import { Kicker, MoneyRow, Note, NumberField, Panel } from "@/components/ui";
 import { calcAguinaldo } from "@/lib/calc";
 import { formatArs, parseMoney } from "@/lib/money";
 import { pageHead } from "@/lib/seo";
+import { TOOL_COPY } from "@/lib/tool-copy";
 
 export const Route = createFileRoute("/aguinaldo")({
   head: () =>
@@ -66,6 +68,7 @@ function AguinaldoPage() {
           Sin sindicato y sin Ganancias. Si tu recibo de junio o diciembre trae otra retención, el depósito va a ser
           menor. <Link to="/sueldo" className="text-brass">Volver al sueldo mensual</Link>.
         </Note>
+        <Reading sections={TOOL_COPY.aguinaldo.sections} follow={TOOL_COPY.aguinaldo.follow} />
         <div className="mt-8">
           <AdSlot slot={1} />
         </div>

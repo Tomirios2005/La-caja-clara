@@ -1,10 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { AdSlot } from "@/components/ad-slot";
+import { Reading } from "@/components/reading";
 import { Shell } from "@/components/shell";
 import { Kicker, MoneyRow, Note, NumberField, Panel } from "@/components/ui";
 import { formatArs, formatNum, parseMoney } from "@/lib/money";
+import { SHOW_STORE } from "@/lib/storefront";
 import { pageHead } from "@/lib/seo";
+import { TOOL_COPY } from "@/lib/tool-copy";
 
 export const Route = createFileRoute("/freelance")({
   head: () =>
@@ -45,7 +48,7 @@ function FreelancePage() {
 
   return (
     <Shell>
-      <article className="mx-auto grid max-w-5xl gap-8 px-4 py-8 md:grid-cols-[minmax(0,1fr)_18rem] md:px-6">
+      <article className="mx-auto max-w-3xl px-4 py-8 md:px-6">
         <div>
           <Kicker>Por tu cuenta</Kicker>
           <h1 className="mt-2 font-serif text-4xl leading-tight">La hora que te cierra</h1>
@@ -73,18 +76,22 @@ function FreelancePage() {
             <Link to="/monotributo" className="text-brass">
               Categoría y cuota
             </Link>
-            {" · "}
-            <Link to="/producto/$slug" params={{ slug: "presupuesto" }} className="text-brass">
-              Pasalo a un presupuesto
-            </Link>
+            {SHOW_STORE ? (
+              <>
+                {" · "}
+                <Link to="/producto/$slug" params={{ slug: "presupuesto" }} className="text-brass">
+                  Pasalo a un presupuesto
+                </Link>
+              </>
+            ) : null}
           </Note>
+          </div>
+        <div>
+          <Reading sections={TOOL_COPY.freelance.sections} follow={TOOL_COPY.freelance.follow} />
           <div className="mt-8">
             <AdSlot slot={0} />
           </div>
         </div>
-        <aside>
-          <AdSlot slot={2} />
-        </aside>
       </article>
     </Shell>
   );

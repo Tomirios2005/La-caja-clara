@@ -37,15 +37,32 @@ function NosotrosPage() {
             recibo de tu empleador o la liquidación de tu contador mandan si no coinciden.
           </p>
           <p>
-            También hay tres herramientas de pago, una sola vez: un presupuesto para pasarle a un cliente, un plan de
-            gastos de doce meses y Caja Pro, que junta las dos y saca los avisos. El cobro lo hace Mercado Pago. Para
-            guardar esa compra y verla en otro navegador podés entrar con Google. No creamos una contraseña nuestra:
-            Google confirma quién sos y acá solo queda el correo verificado.
+            No hay un estudio contable detrás del sitio ni una matrícula que respalde cada resultado. No publicamos el
+            nombre de un profesional porque no hay uno que firme las cuentas. Lo que sí hay es un método: las alícuotas
+            del trabajador son las del régimen general (11% de jubilación, 3% de PAMI y 3% de obra social), el salario
+            mínimo se lee de la serie de la Secretaría de Trabajo, el cuadro del monotributo se lee de ARCA y el IPC se
+            lee del INDEC. Cuando una de esas fuentes cambia, cambia el número de la calculadora. Cuando el criterio de
+            una guía está mal, se corrige. El correo para eso está más abajo.
+          </p>
+          <h2 className="pt-4 font-serif text-2xl">Cómo se mantiene</h2>
+          <p>
+            El salario mínimo y el cuadro del monotributo se vuelven a leer de las publicaciones oficiales. El IPC se
+            actualiza cuando el INDEC difunde otro mes. La base imponible máxima es una referencia del mes que figura
+            en la calculadora de sueldo. Las guías se corrigen cuando cambia el criterio de una cuenta. No publicamos
+            notas para llenar el sitio: si una página no ayuda a leer un número, no tiene por qué estar.
           </p>
           <p>
-            El salario mínimo y el cuadro del monotributo se leen de las publicaciones oficiales y se refrescan solos.
-            El IPC sale del catálogo del INDEC. Las guías explican el criterio de cada cuenta para que el número no
-            quede suelto.
+            Cada calculadora dice, debajo del resultado, qué alícuotas usa, un ejemplo y qué deja afuera. Las guías
+            desarrollan ese criterio. Las preguntas frecuentes responden lo que se repite: Ganancias, el aguinaldo, la
+            categoría, el 30% del alquiler y qué se guarda.
+          </p>
+          <p>
+            Si una alícuota, un tope o un ejemplo están mal, escribinos. Corregir la cuenta es parte del sitio. El
+            correo es{" "}
+            <a className="text-brass" href="mailto:hola@lacajaclara.com.ar">
+              hola@lacajaclara.com.ar
+            </a>
+            .
           </p>
           <h2 className="pt-4 font-serif text-2xl">Qué vas a encontrar</h2>
           <ul className="list-disc space-y-2 pl-5">

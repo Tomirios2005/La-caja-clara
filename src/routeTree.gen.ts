@@ -21,7 +21,10 @@ import { Route as LegalRouteImport } from './routes/legal'
 import { Route as MonotributoRouteImport } from './routes/monotributo'
 import { Route as NosotrosRouteImport } from './routes/nosotros'
 import { Route as PagoRouteImport } from './routes/pago'
+import { Route as PreguntasRouteImport } from './routes/preguntas'
+import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as SueldoRouteImport } from './routes/sueldo'
+import { Route as TerminosRouteImport } from './routes/terminos'
 import { Route as TiendaRouteImport } from './routes/tienda'
 import { Route as GuiaSlugRouteImport } from './routes/guia.$slug'
 import { Route as ProductoSlugRouteImport } from './routes/producto.$slug'
@@ -86,9 +89,24 @@ const PagoRoute = PagoRouteImport.update({
   path: '/pago',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PreguntasRoute = PreguntasRouteImport.update({
+  id: '/preguntas',
+  path: '/preguntas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadRoute = PrivacidadRouteImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SueldoRoute = SueldoRouteImport.update({
   id: '/sueldo',
   path: '/sueldo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerminosRoute = TerminosRouteImport.update({
+  id: '/terminos',
+  path: '/terminos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TiendaRoute = TiendaRouteImport.update({
@@ -120,7 +138,10 @@ export interface FileRoutesByFullPath {
   '/monotributo': typeof MonotributoRoute
   '/nosotros': typeof NosotrosRoute
   '/pago': typeof PagoRoute
+  '/preguntas': typeof PreguntasRoute
+  '/privacidad': typeof PrivacidadRoute
   '/sueldo': typeof SueldoRoute
+  '/terminos': typeof TerminosRoute
   '/tienda': typeof TiendaRoute
   '/guia/$slug': typeof GuiaSlugRoute
   '/producto/$slug': typeof ProductoSlugRoute
@@ -138,7 +159,10 @@ export interface FileRoutesByTo {
   '/monotributo': typeof MonotributoRoute
   '/nosotros': typeof NosotrosRoute
   '/pago': typeof PagoRoute
+  '/preguntas': typeof PreguntasRoute
+  '/privacidad': typeof PrivacidadRoute
   '/sueldo': typeof SueldoRoute
+  '/terminos': typeof TerminosRoute
   '/tienda': typeof TiendaRoute
   '/guia/$slug': typeof GuiaSlugRoute
   '/producto/$slug': typeof ProductoSlugRoute
@@ -157,7 +181,10 @@ export interface FileRoutesById {
   '/monotributo': typeof MonotributoRoute
   '/nosotros': typeof NosotrosRoute
   '/pago': typeof PagoRoute
+  '/preguntas': typeof PreguntasRoute
+  '/privacidad': typeof PrivacidadRoute
   '/sueldo': typeof SueldoRoute
+  '/terminos': typeof TerminosRoute
   '/tienda': typeof TiendaRoute
   '/guia/$slug': typeof GuiaSlugRoute
   '/producto/$slug': typeof ProductoSlugRoute
@@ -177,7 +204,10 @@ export interface FileRouteTypes {
     | '/monotributo'
     | '/nosotros'
     | '/pago'
+    | '/preguntas'
+    | '/privacidad'
     | '/sueldo'
+    | '/terminos'
     | '/tienda'
     | '/guia/$slug'
     | '/producto/$slug'
@@ -195,7 +225,10 @@ export interface FileRouteTypes {
     | '/monotributo'
     | '/nosotros'
     | '/pago'
+    | '/preguntas'
+    | '/privacidad'
     | '/sueldo'
+    | '/terminos'
     | '/tienda'
     | '/guia/$slug'
     | '/producto/$slug'
@@ -213,7 +246,10 @@ export interface FileRouteTypes {
     | '/monotributo'
     | '/nosotros'
     | '/pago'
+    | '/preguntas'
+    | '/privacidad'
     | '/sueldo'
+    | '/terminos'
     | '/tienda'
     | '/guia/$slug'
     | '/producto/$slug'
@@ -232,7 +268,10 @@ export interface RootRouteChildren {
   MonotributoRoute: typeof MonotributoRoute
   NosotrosRoute: typeof NosotrosRoute
   PagoRoute: typeof PagoRoute
+  PreguntasRoute: typeof PreguntasRoute
+  PrivacidadRoute: typeof PrivacidadRoute
   SueldoRoute: typeof SueldoRoute
+  TerminosRoute: typeof TerminosRoute
   TiendaRoute: typeof TiendaRoute
   GuiaSlugRoute: typeof GuiaSlugRoute
   ProductoSlugRoute: typeof ProductoSlugRoute
@@ -324,11 +363,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PagoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/preguntas': {
+      id: '/preguntas'
+      path: '/preguntas'
+      fullPath: '/preguntas'
+      preLoaderRoute: typeof PreguntasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sueldo': {
       id: '/sueldo'
       path: '/sueldo'
       fullPath: '/sueldo'
       preLoaderRoute: typeof SueldoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terminos': {
+      id: '/terminos'
+      path: '/terminos'
+      fullPath: '/terminos'
+      preLoaderRoute: typeof TerminosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tienda': {
@@ -368,7 +428,10 @@ const rootRouteChildren: RootRouteChildren = {
   MonotributoRoute: MonotributoRoute,
   NosotrosRoute: NosotrosRoute,
   PagoRoute: PagoRoute,
+  PreguntasRoute: PreguntasRoute,
+  PrivacidadRoute: PrivacidadRoute,
   SueldoRoute: SueldoRoute,
+  TerminosRoute: TerminosRoute,
   TiendaRoute: TiendaRoute,
   GuiaSlugRoute: GuiaSlugRoute,
   ProductoSlugRoute: ProductoSlugRoute,

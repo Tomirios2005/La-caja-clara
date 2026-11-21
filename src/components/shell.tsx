@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AccountButton } from "@/components/account-button";
 import { LogoMark } from "@/components/logo";
 import { RatesLive } from "@/components/rates-live";
+import { SHOW_STORE } from "@/lib/storefront";
 
 const CALCULATORS = [
   { to: "/sueldo", label: "Sueldo neto", hint: "Del bruto a la mano" },
@@ -16,9 +17,12 @@ const CALCULATORS = [
 ] as const;
 
 const LINKS = [
-  { to: "/tienda", label: "Tienda", match: (path: string) => path === "/tienda" || path.startsWith("/producto/") },
-  { to: "/guias", label: "Guías", match: (path: string) => path === "/guias" || path.startsWith("/guia/") },
-] as const;
+  ...(SHOW_STORE
+    ? [{ to: "/tienda" as const, label: "Tienda", match: (path: string) => path === "/tienda" || path.startsWith("/producto/") }]
+    : []),
+  { to: "/guias" as const, label: "Guías", match: (path: string) => path === "/guias" || path.startsWith("/guia/") },
+  { to: "/preguntas" as const, label: "Preguntas", match: (path: string) => path === "/preguntas" },
+];
 
 function calcActive(path: string) {
   return CALCULATORS.some((item) => item.to === path);
@@ -92,6 +96,12 @@ function Header() {
             <MobileLink to="/contacto" active={path === "/contacto"}>
               Contacto
             </MobileLink>
+            <MobileLink to="/privacidad" active={path === "/privacidad"}>
+              Privacidad
+            </MobileLink>
+            <MobileLink to="/terminos" active={path === "/terminos"}>
+              Términos
+            </MobileLink>
           </div>
         </nav>
       ) : null}
@@ -99,7 +109,15 @@ function Header() {
   );
 }
 
-function TopLink({ to, active, children }: { to: "/tienda" | "/guias"; active: boolean; children: ReactNode }) {
+function TopLink({
+  to,
+  active,
+  children,
+}: {
+  to: "/tienda" | "/guias" | "/preguntas";
+  active: boolean;
+  children: ReactNode;
+}) {
   return (
     <Link
       to={to}
@@ -177,7 +195,20 @@ function MobileLink({
   hint,
   children,
 }: {
-  to: "/sueldo" | "/aguinaldo" | "/alquiler" | "/inflacion" | "/monotributo" | "/freelance" | "/comparar" | "/tienda" | "/guias" | "/contacto";
+  to:
+    | "/sueldo"
+    | "/aguinaldo"
+    | "/alquiler"
+    | "/inflacion"
+    | "/monotributo"
+    | "/freelance"
+    | "/comparar"
+    | "/tienda"
+    | "/guias"
+    | "/preguntas"
+    | "/contacto"
+    | "/privacidad"
+    | "/terminos";
   active: boolean;
   hint?: string;
   children: ReactNode;
@@ -221,11 +252,16 @@ function Footer() {
         <div>
           <p className="text-xs font-medium uppercase tracking-widest text-muted">Sitio</p>
           <div className="mt-3 flex flex-col gap-2">
-            <Link to="/tienda" className="text-muted hover:text-ink">
-              Tienda
-            </Link>
+            {SHOW_STORE ? (
+              <Link to="/tienda" className="text-muted hover:text-ink">
+                Tienda
+              </Link>
+            ) : null}
             <Link to="/guias" className="text-muted hover:text-ink">
               Guías
+            </Link>
+            <Link to="/preguntas" className="text-muted hover:text-ink">
+              Preguntas
             </Link>
             <Link to="/nosotros" className="text-muted hover:text-ink">
               Quiénes somos
@@ -235,6 +271,12 @@ function Footer() {
             </Link>
             <Link to="/legal" className="text-muted hover:text-ink">
               Aviso y fuentes
+            </Link>
+            <Link to="/privacidad" className="text-muted hover:text-ink">
+              Privacidad
+            </Link>
+            <Link to="/terminos" className="text-muted hover:text-ink">
+              Términos
             </Link>
           </div>
         </div>

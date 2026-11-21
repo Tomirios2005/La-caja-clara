@@ -7,6 +7,7 @@ import { calcSueldo } from "@/lib/calc";
 import { GUIDES } from "@/lib/guides";
 import { formatArs, parseMoney } from "@/lib/money";
 import { PRODUCTS } from "@/lib/products";
+import { SHOW_STORE } from "@/lib/storefront";
 import { RATES } from "@/lib/rates";
 import { pageHead } from "@/lib/seo";
 
@@ -142,10 +143,6 @@ function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 py-8 md:px-6">
-        <AdSlot slot={0} />
-      </section>
-
       <section className="mx-auto max-w-5xl px-4 md:px-6">
         <h2 className="font-serif text-3xl">El resto de las cuentas</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -158,6 +155,7 @@ function Home() {
         </div>
       </section>
 
+      {SHOW_STORE ? (
       <section className="mx-auto max-w-5xl px-4 py-10 md:px-6">
         <h2 className="font-serif text-3xl">Para vender, no solo para mirar</h2>
         <p className="mt-2 max-w-lg text-muted">Un pago por Mercado Pago. La herramienta queda en este navegador.</p>
@@ -176,9 +174,45 @@ function Home() {
           ))}
         </div>
       </section>
+      ) : null}
+
+      <section className="mx-auto max-w-5xl px-4 py-10 md:px-6">
+        <h2 className="font-serif text-3xl">Qué calcula y qué no</h2>
+        <div className="mt-4 max-w-3xl space-y-3 leading-relaxed">
+          <p>
+            El sueldo en mano sale del bruto menos jubilación (11%), PAMI (3%) y obra social (3%), con el tope de la
+            base imponible. El aguinaldo es la mitad de la mejor remuneración del semestre, con esos mismos aportes. El
+            monotributo ubica la categoría por la facturación de doce meses, con el cuadro de ARCA. La inflación usa el
+            IPC nacional del INDEC y, si proyectás, repite el ritmo en compuesto. El alquiler se mide contra el neto, no
+            contra el bruto.
+          </p>
+          <p>
+            Ninguna cuenta descuenta Impuesto a las Ganancias, embargos ni préstamos. El monotributo no mira superficie,
+            energía ni alquileres del local: si eso te sube de categoría, la letra de la tabla puede no ser la tuya. Los
+            importes que escribís no se guardan en un servidor. El criterio de cada herramienta está escrito debajo del
+            resultado, y las guías lo desarrollan con un ejemplo.
+          </p>
+          <p>
+            <Link to="/preguntas" className="text-brass">
+              Preguntas frecuentes
+            </Link>
+            {" · "}
+            <Link to="/nosotros" className="text-brass">
+              Quién publica
+            </Link>
+            {" · "}
+            <Link to="/legal" className="text-brass">
+              Fuentes
+            </Link>
+          </p>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-5xl px-4 md:px-6">
-        <h2 className="font-serif text-3xl">Guías cortas</h2>
+        <h2 className="font-serif text-3xl">Guías</h2>
+        <p className="mt-2 max-w-xl text-muted">
+          El criterio de las cuentas, con ejemplos. No son noticias ni un blog de consejos genéricos.
+        </p>
         <div className="mt-4 grid gap-3 md:grid-cols-3">
           {GUIDES.map((guide) => (
             <Link
@@ -192,6 +226,10 @@ function Home() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-4 py-8 md:px-6">
+        <AdSlot slot={0} />
       </section>
     </Shell>
   );

@@ -48,6 +48,15 @@ export const Route = createRootRoute({
         src: ADSENSE_SCRIPT_SRC,
         crossOrigin: "anonymous",
       },
+      {
+        async: true,
+        src: "https://www.googletagmanager.com/gtm.js?id=GTM-W3CC33WL",
+      },
+      {
+        children: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+      },
     ],
   }),
   component: () => (

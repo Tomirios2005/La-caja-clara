@@ -2,12 +2,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { AdSlot } from "@/components/ad-slot";
+import { Reading } from "@/components/reading";
 import { Shell } from "@/components/shell";
 import { Kicker, MoneyRow, Note, NumberField, Panel } from "@/components/ui";
 import { serieInflacion } from "@/lib/calc";
 import { ipcHistoria, ipcReciente, type IpcLevel, type IpcPoint } from "@/lib/ipc.functions";
 import { formatArs, parseMoney } from "@/lib/money";
 import { pageHead } from "@/lib/seo";
+import { TOOL_COPY } from "@/lib/tool-copy";
 
 export const Route = createFileRoute("/inflacion")({
   head: () =>
@@ -124,6 +126,7 @@ function InflacionPage() {
         ) : null}
         <Note>Es interés compuesto mensual, parejo. La inflación real no es una línea recta.</Note>
         <Equivalencia />
+        <Reading sections={TOOL_COPY.inflacion.sections} follow={TOOL_COPY.inflacion.follow} />
         <div className="mt-8">
           <AdSlot slot={2} />
         </div>

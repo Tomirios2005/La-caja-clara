@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AdSlot } from "@/components/ad-slot";
 import { BuyBox } from "@/components/buy-box";
 import { PlanTool } from "@/components/plan-tool";
 import { QuoteTool } from "@/components/quote-tool";
@@ -67,15 +66,13 @@ function ProductoPage() {
               </div>
             ) : null}
           </div>
-          <div className="mt-8 md:hidden">
-            <AdSlot slot={2} />
+          <div className="mt-8 max-w-xl space-y-3 text-sm leading-relaxed text-muted">
+            <p>Las calculadoras de sueldo, aguinaldo, alquiler, inflación y monotributo siguen siendo gratis.</p>
+            <p>Esta herramienta se paga una sola vez por Mercado Pago. No es un abono y no cambia las alícuotas de las cuentas.</p>
           </div>
         </div>
         <aside className="no-print order-1 space-y-4 md:order-2">
           <BuyBox product={product} />
-          <div className="hidden md:block">
-            <AdSlot slot={2} />
-          </div>
         </aside>
       </article>
     </Shell>

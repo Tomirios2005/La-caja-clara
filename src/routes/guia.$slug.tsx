@@ -1,17 +1,31 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AdSlot } from "@/components/ad-slot";
 import { Shell } from "@/components/shell";
-import { getGuide } from "@/lib/guides";
+import { getGuide, guideCalculator } from "@/lib/guides";
 import { pageHead } from "@/lib/seo";
+
+const SITE = "https://lacajaclara.com.ar";
 
 export const Route = createFileRoute("/guia/$slug")({
   head: ({ params }) => {
     const guide = getGuide(params.slug);
     return pageHead({
       title: `${guide?.title ?? "Guía"} — Caja Clara`,
-      description: guide?.dek ?? "Guía corta de Caja Clara sobre sueldos, monotributo e inflación en Argentina.",
+      description: guide?.dek ?? "Guía de Caja Clara sobre sueldos, monotributo e inflación en Argentina.",
       path: `/guia/${params.slug}`,
       keywords: [guide?.title ?? "guía", "sueldo", "monotributo", "IPC", "Argentina"],
+      jsonLd: guide
+        ? {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: guide.title,
+            description: guide.dek,
+            inLanguage: "es-AR",
+            mainEntityOfPage: `${SITE}/guia/${guide.slug}`,
+            author: { "@type": "Organization", name: "Caja Clara", url: `${SITE}/nosotros` },
+            publisher: { "@type": "Organization", name: "Caja Clara", url: `${SITE}/` },
+          }
+        : undefined,
     });
   },
   component: GuiaPage,
@@ -38,24 +52,63 @@ function GuiaPage() {
         <p className="text-xs uppercase tracking-widest text-muted">{guide.minutes} min</p>
         <h1 className="mt-2 font-serif text-4xl leading-tight">{guide.title}</h1>
         <p className="mt-3 text-lg leading-relaxed text-muted">{guide.dek}</p>
-        <div className="mt-6">
-          <AdSlot slot={0} />
-        </div>
+        <p className="mt-4 text-sm leading-relaxed text-muted">
+          Es una explicación del criterio que usan las calculadoras. No reemplaza un recibo, una constancia de ARCA ni
+          el asesoramiento de un contador. Las alícuotas y los topes vivos están en cada herramienta, y las fuentes en{" "}
+          <Link to="/legal" className="text-brass">
+            Aviso y fuentes
+          </Link>
+          .
+        </p>
         {guide.sections.map((section) => (
           <section key={section.h} className="mt-8">
             <h2 className="font-serif text-2xl">{section.h}</h2>
-            {section.p.map((para) => (
-              <p key={para.slice(0, 24)} className="mt-3 leading-relaxed">
+            {section.paragraphs.map((para) => (
+              <p key={para.slice(0, 40)} className="mt-3 leading-relaxed">
                 {para}
               </p>
             ))}
+            {section.items ? (
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
+                {section.items.map((item) => (
+                  <li key={item.slice(0, 40)}>{item}</li>
+                ))}
+              </ul>
+            ) : null}
           </section>
         ))}
-        <p className="mt-10">
-          <Link to="/guias" className="text-sm text-brass">
-            Todas las guías
-          </Link>
-        </p>
+        <nav className="mt-10 border-t border-line pt-6" aria-label="Relacionado">
+          <p className="text-xs uppercase tracking-widest text-muted">Seguir</p>
+          <ul className="mt-3 space-y-2">
+            {guideCalculator(guide.slug) ? (
+              <li>
+                <Link to={guideCalculator(guide.slug)!.to} className="text-brass">
+                  {guideCalculator(guide.slug)!.label}
+                </Link>
+              </li>
+            ) : null}
+            {guide.related.map((item) => (
+              <li key={item.slug}>
+                <Link to="/guia/$slug" params={{ slug: item.slug }} className="text-brass">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link to="/guias" className="text-brass">
+                Todas las guías
+              </Link>
+            </li>
+            <li>
+              <Link to="/preguntas" className="text-brass">
+                Preguntas frecuentes
+              </Link>
+            </li>
+          </ul>
+        </nav>
+        <div className="mt-8">
+          <AdSlot slot={0} />
+        </div>
       </article>
     </Shell>
   );

@@ -68,12 +68,19 @@ function LegalPage() {
             pendiente, rechazado o el importe no coincide con el producto, la descarga no se habilita. El precio
             publicado en la tienda es el que se contrasta con el cobro.
           </p>
-          <h2 className="pt-4 font-serif text-2xl">Anuncios</h2>
+          <h2 className="pt-4 font-serif text-2xl">Anuncios y medición</h2>
           <p>
-            Los espacios marcados «Aviso» son de la propia tienda. Los marcados «Publicidad» son anuncios de Google
-            AdSense. El sitio carga el script del publicador ca-pub-2091064770384589. Google puede usar cookies para
-            mostrar y medir anuncios según su propia política. Caja Clara no elige el aviso que ves ni recibe los
-            datos de tu cuenta de Google.
+            Los espacios marcados «Publicidad» son anuncios de Google AdSense (publicador ca-pub-2091064770384589). El
+            sitio también carga Google Tag Manager, contenedor GTM-W3CC33WL, para medir el uso. Cookies, analítica y
+            publicidad de terceros están explicadas en la{" "}
+            <Link to="/privacidad" className="text-brass">
+              política de privacidad
+            </Link>
+            . El uso del sitio está en los{" "}
+            <Link to="/terminos" className="text-brass">
+              términos
+            </Link>
+            .
           </p>
           <h2 className="pt-4 font-serif text-2xl">Cuenta de Google</h2>
           <p>

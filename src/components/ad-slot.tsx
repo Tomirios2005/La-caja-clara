@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
 import { useEntitlements } from "@/lib/entitlements";
+import { SHOW_STORE } from "@/lib/storefront";
 
 type AdsWindow = Window & { adsbygoogle?: Record<string, unknown>[] };
 
@@ -29,6 +30,27 @@ const HOUSE = [
   },
 ] as const;
 
+const READS = [
+  {
+    kicker: "Para leer",
+    title: "Cómo se arma un sueldo en mano, con un ejemplo.",
+    to: "/guia/$slug" as const,
+    slug: "liquidacion-de-sueldo",
+  },
+  {
+    kicker: "Monotributo",
+    title: "La escala, letra por letra, con los topes de la tabla.",
+    to: "/guia/$slug" as const,
+    slug: "escala-monotributo",
+  },
+  {
+    kicker: "Alquiler",
+    title: "El índice del contrato no es el IPC del diario.",
+    to: "/guia/$slug" as const,
+    slug: "indices-del-contrato",
+  },
+] as const;
+
 export function AdSlot({ slot = 0 }: { slot?: number }) {
   const { pro } = useEntitlements();
   const client = ADSENSE_CLIENT;
@@ -43,6 +65,24 @@ export function AdSlot({ slot = 0 }: { slot?: number }) {
 
   if (client && adSlot) {
     return <Adsense client={client} adSlot={adSlot} />;
+  }
+
+  if (!SHOW_STORE) {
+    const read = READS[Math.abs(slot) % READS.length] ?? READS[0];
+    return (
+      <aside className="no-print rounded-lg border border-line bg-surface p-4" aria-label="Para seguir">
+        <p className="text-xs uppercase tracking-widest text-muted">Para seguir</p>
+        <p className="mt-2 text-xs uppercase tracking-widest text-brass">{read.kicker}</p>
+        <p className="mt-1 font-serif text-xl leading-snug">{read.title}</p>
+        <Link
+          to={read.to}
+          params={{ slug: read.slug }}
+          className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-brass"
+        >
+          Leer la guía
+        </Link>
+      </aside>
+    );
   }
 
   const house = HOUSE[Math.abs(slot) % HOUSE.length] ?? HOUSE[0];

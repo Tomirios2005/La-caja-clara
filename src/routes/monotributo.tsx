@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { AdSlot } from "@/components/ad-slot";
+import { Reading } from "@/components/reading";
 import { Shell } from "@/components/shell";
 import { Kicker, MoneyRow, Note, NumberField, Panel } from "@/components/ui";
 import { useRatesRevision } from "@/components/rates-live";
@@ -8,6 +9,7 @@ import { categoriaMonotributo } from "@/lib/calc";
 import { formatArs, parseMoney } from "@/lib/money";
 import { MONOTRIBUTO, RATES } from "@/lib/rates";
 import { pageHead } from "@/lib/seo";
+import { TOOL_COPY } from "@/lib/tool-copy";
 
 export const Route = createFileRoute("/monotributo")({
   head: () =>
@@ -108,6 +110,7 @@ function MonoPage() {
           </Link>
           .
         </Note>
+        <Reading sections={TOOL_COPY.monotributo.sections} follow={TOOL_COPY.monotributo.follow} />
         <div className="mt-8">
           <AdSlot slot={1} />
         </div>

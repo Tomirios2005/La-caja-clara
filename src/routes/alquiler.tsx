@@ -1,11 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { AdSlot } from "@/components/ad-slot";
+import { Reading } from "@/components/reading";
 import { Shell } from "@/components/shell";
 import { Kicker, MoneyRow, Note, NumberField, Panel } from "@/components/ui";
 import { calcAlquiler } from "@/lib/calc";
 import { formatArs, formatNum, parseMoney } from "@/lib/money";
 import { pageHead } from "@/lib/seo";
+import { TOOL_COPY } from "@/lib/tool-copy";
 
 export const Route = createFileRoute("/alquiler")({
   head: () =>
@@ -65,6 +67,7 @@ function AlquilerPage() {
           </Link>{" "}
           si el ajuste se repite y el sueldo no.
         </Note>
+        <Reading sections={TOOL_COPY.alquiler.sections} follow={TOOL_COPY.alquiler.follow} />
         <div className="mt-8">
           <AdSlot slot={0} />
         </div>

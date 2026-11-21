@@ -1,12 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { AdSlot } from "@/components/ad-slot";
+import { Reading } from "@/components/reading";
 import { Shell } from "@/components/shell";
 import { Button, Kicker, MoneyRow, Note, NumberField, Panel } from "@/components/ui";
 import { useRatesRevision } from "@/components/rates-live";
 import { calcSueldo } from "@/lib/calc";
 import { formatArs, formatNum, parseMoney } from "@/lib/money";
 import { RATES } from "@/lib/rates";
+import { TOOL_COPY } from "@/lib/tool-copy";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/sueldo")({
@@ -119,6 +121,7 @@ function SueldoPage() {
             </Link>
             .
           </Note>
+          <Reading sections={TOOL_COPY.sueldo.sections} follow={TOOL_COPY.sueldo.follow} />
           <div className="mt-8">
             <AdSlot slot={1} />
           </div>
@@ -128,10 +131,12 @@ function SueldoPage() {
             <p className="font-serif text-xl">De este mes</p>
             <p className="mt-2 text-sm leading-relaxed text-muted">
               SMVM {formatArs(RATES.smvm)} ({formatArs(RATES.horaSmvm)} la hora). Base imponible máxima de referencia{" "}
-              {formatArs(RATES.baseMax)}.
+              {formatArs(RATES.baseMax)}. El salario mínimo es un piso de jornada completa, no el sueldo de tu convenio.
             </p>
+            <Link to="/guia/$slug" params={{ slug: "smvm" }} className="mt-3 inline-flex min-h-11 items-center text-sm text-brass">
+              Qué cubre y qué no
+            </Link>
           </Panel>
-          <AdSlot slot={2} />
         </aside>
       </article>
     </Shell>

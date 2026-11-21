@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { AdSlot } from "@/components/ad-slot";
+import { Reading } from "@/components/reading";
 import { Shell } from "@/components/shell";
 import { Kicker, Note, NumberField, Panel } from "@/components/ui";
 import { calcSueldo } from "@/lib/calc";
 import { formatArs, formatNum, parseMoney } from "@/lib/money";
 import { pageHead } from "@/lib/seo";
+import { TOOL_COPY } from "@/lib/tool-copy";
 
 export const Route = createFileRoute("/comparar")({
   head: () =>
@@ -111,6 +113,7 @@ function CompararPage() {
           </p>
         </Panel>
         <Note>Una hora de más o un colectivo más caro cambia el resultado. Cargá los números de tu semana real.</Note>
+        <Reading sections={TOOL_COPY.comparar.sections} follow={TOOL_COPY.comparar.follow} />
         <div className="mt-8">
           <AdSlot slot={1} />
         </div>
