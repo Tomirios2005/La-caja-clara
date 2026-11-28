@@ -13,6 +13,7 @@ export const Route = createFileRoute("/guia/$slug")({
       title: `${guide?.title ?? "Guía"} — Caja Clara`,
       description: guide?.dek ?? "Guía de Caja Clara sobre sueldos, monotributo e inflación en Argentina.",
       path: `/guia/${params.slug}`,
+      noindex: !guide,
       keywords: [guide?.title ?? "guía", "sueldo", "monotributo", "IPC", "Argentina"],
       jsonLd: guide
         ? {

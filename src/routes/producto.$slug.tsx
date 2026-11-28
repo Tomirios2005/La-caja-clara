@@ -15,6 +15,7 @@ export const Route = createFileRoute("/producto/$slug")({
       title: `${product?.name ?? "Producto"} — Caja Clara`,
       description: product?.blurb ?? "Herramienta de pago de Caja Clara, con Mercado Pago.",
       path: `/producto/${params.slug}`,
+      noindex: true,
       keywords: [product?.name ?? "Caja Clara", "presupuesto", "plan de gastos", "Mercado Pago"],
     });
   },

@@ -12,6 +12,7 @@ export const Route = createFileRoute("/tienda")({
       description:
         "Presupuesto para clientes, plan de gastos de un año y Caja Pro. Un pago con Mercado Pago, para quien trabaja por su cuenta en Argentina.",
       path: "/tienda",
+      noindex: true,
       keywords: [
         "presupuesto para clientes",
         "plan de gastos anual",

@@ -1,6 +1,6 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
-import { ADSENSE_SCRIPT_SRC } from "@/lib/adsense";
+import { ADSENSE_CLIENT, ADSENSE_SCRIPT_SRC } from "@/lib/adsense";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
@@ -21,6 +21,7 @@ export const Route = createRootRoute({
           "calculadora sueldo neto, sueldo bruto a neto, calculadora aguinaldo, calculadora monotributo, calculadora alquiler, IPC INDEC, tarifa freelance, Argentina",
       },
       { name: "theme-color", content: "#f3efe6" },
+      { name: "google-adsense-account", content: ADSENSE_CLIENT },
     ],
     links: [
       { rel: "icon", href: "/favicon.ico", sizes: "48x48" },

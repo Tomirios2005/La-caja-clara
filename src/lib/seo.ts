@@ -8,6 +8,7 @@ export function pageHead(input: {
   path: string;
   keywords: string[];
   jsonLd?: JsonLd;
+  noindex?: boolean;
 }) {
   const url = input.path === "/" ? `${SITE}/` : `${SITE}${input.path}`;
   const data: JsonLd = input.jsonLd ?? {
@@ -25,6 +26,7 @@ export function pageHead(input: {
       { title: input.title },
       { name: "description", content: input.description },
       { name: "keywords", content: input.keywords.join(", ") },
+      ...(input.noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
     ],
     links: [{ rel: "canonical", href: url }],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(data) }],
