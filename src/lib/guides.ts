@@ -12,6 +12,10 @@ export type Guide = {
   title: string;
   dek: string;
   minutes: number;
+  /** Fecha de publicación, AAAA-MM-DD. */
+  published?: string;
+  /** Última revisión del contenido, AAAA-MM-DD. Actualizala cuando cambie el texto. */
+  updated?: string;
   sections: GuideSection[];
   related: { label: string; slug: string }[];
 };
@@ -231,9 +235,7 @@ export const GUIDES: Guide[] = [
     title: "Cómo leer el IPC sin confundirlo con tu alquiler",
     dek: "El índice nacional es un promedio. Tu canasta y el ajuste de tu contrato pueden ir a otro ritmo.",
     minutes: 8,
-    related: [
-      { label: "Alquiler y sueldo", slug: "alquiler-y-sueldo" },
-    ],
+    related: [{ label: "Alquiler y sueldo", slug: "alquiler-y-sueldo" }],
     sections: [
       {
         h: "Índice y variación no son lo mismo",
@@ -427,7 +429,17 @@ export const GUIDES: Guide[] = [
 
 const CALCULATOR: Record<
   string,
-  | { label: string; to: "/sueldo" | "/aguinaldo" | "/alquiler" | "/inflacion" | "/monotributo" | "/freelance" | "/comparar" }
+  | {
+      label: string;
+      to:
+        | "/sueldo"
+        | "/aguinaldo"
+        | "/alquiler"
+        | "/inflacion"
+        | "/monotributo"
+        | "/freelance"
+        | "/comparar";
+    }
   | undefined
 > = {
   "leer-el-recibo": { label: "Abrir la calculadora de sueldo", to: "/sueldo" },
@@ -438,7 +450,10 @@ const CALCULATOR: Record<
   vacaciones: { label: "Abrir la calculadora de aguinaldo", to: "/aguinaldo" },
   "leer-el-ipc": { label: "Abrir la calculadora de inflación", to: "/inflacion" },
   "alquiler-y-sueldo": { label: "Abrir la calculadora de alquiler", to: "/alquiler" },
-  "monotributo-en-la-practica": { label: "Abrir la calculadora de monotributo", to: "/monotributo" },
+  "monotributo-en-la-practica": {
+    label: "Abrir la calculadora de monotributo",
+    to: "/monotributo",
+  },
   recategorizacion: { label: "Abrir la calculadora de monotributo", to: "/monotributo" },
   "cuanto-cobrar": { label: "Abrir la calculadora de tarifa", to: "/freelance" },
   "sueldo-o-factura": { label: "Comparar dos ofertas", to: "/comparar" },
@@ -446,9 +461,12 @@ const CALCULATOR: Record<
 };
 
 for (const guide of GUIDES) {
+  guide.published ??= "2026-11-07";
+  guide.updated ??= "2026-11-21";
   const extra = EXTRA_GUIDE_SECTIONS[guide.slug];
   if (extra) guide.sections.push(...extra);
 }
+for (const guide of NEW_GUIDES) guide.published ??= "2026-11-21";
 GUIDES.push(...NEW_GUIDES);
 for (const guide of GUIDES) {
   const tail = GUIDE_TAILS[guide.slug];

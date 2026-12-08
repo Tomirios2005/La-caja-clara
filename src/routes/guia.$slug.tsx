@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AdSlot } from "@/components/ad-slot";
 import { Shell } from "@/components/shell";
+import { AUTHOR, formatDate } from "@/lib/author";
 import { getGuide, guideCalculator } from "@/lib/guides";
 import { pageHead } from "@/lib/seo";
 
@@ -11,7 +12,8 @@ export const Route = createFileRoute("/guia/$slug")({
     const guide = getGuide(params.slug);
     return pageHead({
       title: `${guide?.title ?? "Guía"} — Caja Clara`,
-      description: guide?.dek ?? "Guía de Caja Clara sobre sueldos, monotributo e inflación en Argentina.",
+      description:
+        guide?.dek ?? "Guía de Caja Clara sobre sueldos, monotributo e inflación en Argentina.",
       path: `/guia/${params.slug}`,
       noindex: !guide,
       keywords: [guide?.title ?? "guía", "sueldo", "monotributo", "IPC", "Argentina"],
@@ -23,7 +25,13 @@ export const Route = createFileRoute("/guia/$slug")({
             description: guide.dek,
             inLanguage: "es-AR",
             mainEntityOfPage: `${SITE}/guia/${guide.slug}`,
-            author: { "@type": "Organization", name: "Caja Clara", url: `${SITE}/nosotros` },
+            ...(guide.published ? { datePublished: guide.published } : {}),
+            ...((guide.updated ?? guide.published)
+              ? { dateModified: guide.updated ?? guide.published }
+              : {}),
+            author: AUTHOR.name
+              ? { "@type": "Person", name: AUTHOR.name, url: `${SITE}/nosotros` }
+              : { "@type": "Organization", name: "Caja Clara", url: `${SITE}/nosotros` },
             publisher: { "@type": "Organization", name: "Caja Clara", url: `${SITE}/` },
           }
         : undefined,
@@ -53,9 +61,11 @@ function GuiaPage() {
         <p className="text-xs uppercase tracking-widest text-muted">{guide.minutes} min</p>
         <h1 className="mt-2 font-serif text-4xl leading-tight">{guide.title}</h1>
         <p className="mt-3 text-lg leading-relaxed text-muted">{guide.dek}</p>
+        <GuideByline published={guide.published} updated={guide.updated} />
         <p className="mt-4 text-sm leading-relaxed text-muted">
-          Es una explicación del criterio que usan las calculadoras. No reemplaza un recibo, una constancia de ARCA ni
-          el asesoramiento de un contador. Las alícuotas y los topes vivos están en cada herramienta, y las fuentes en{" "}
+          Es una explicación del criterio que usan las calculadoras. No reemplaza un recibo, una
+          constancia de ARCA ni el asesoramiento de un contador. Las alícuotas y los topes vivos
+          están en cada herramienta, y las fuentes en{" "}
           <Link to="/legal" className="text-brass">
             Aviso y fuentes
           </Link>
@@ -112,5 +122,30 @@ function GuiaPage() {
         </div>
       </article>
     </Shell>
+  );
+}
+
+function GuideByline({ published, updated }: { published?: string; updated?: string }) {
+  if (!AUTHOR.name && !published) return null;
+  const showUpdated = updated && updated !== published;
+  return (
+    <p className="mt-4 text-sm text-muted">
+      {AUTHOR.name ? (
+        <>
+          Por{" "}
+          <Link to="/nosotros" className="text-brass">
+            {AUTHOR.name}
+          </Link>
+          {published ? " · " : null}
+        </>
+      ) : null}
+      {published ? <time dateTime={published}>Publicado el {formatDate(published)}</time> : null}
+      {showUpdated ? (
+        <>
+          {" · "}
+          <time dateTime={updated}>Actualizado el {formatDate(updated)}</time>
+        </>
+      ) : null}
+    </p>
   );
 }
