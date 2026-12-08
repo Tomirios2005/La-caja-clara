@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { addProduct, profileComplete, readSession } from "@/lib/account-store";
 import { getProduct } from "@/lib/products";
-import { fulfillLicense } from "@/lib/license.server";
 
 function token() {
   const fromProcess =
@@ -247,7 +246,7 @@ function interpretPayment(json: {
   };
 }
 
-async function confirmPayment(paymentId: string, merchantOrderId: string): Promise<VerifyResult> {
+export async function confirmPayment(paymentId: string, merchantOrderId: string): Promise<VerifyResult> {
   const access = token();
   if (!access) return { ok: false, reason: "missing_token", detail: "", status: "", productId: "" };
   try {
@@ -295,6 +294,7 @@ export const verifyPayment = createServerFn({ method: "POST" })
     const product = getProduct(result.productId);
     if (product?.kind === "license") {
       const paymentId = result.paymentId || data.paymentId;
+      const { fulfillLicense } = await import("@/lib/license.server");
       const issued = paymentId
         ? await fulfillLicense({
             paymentId,
@@ -340,20 +340,3 @@ export const claimReceipts = createServerFn({ method: "POST" })
     return { products: fresh?.products ?? [] };
   });
 
-/**
- * Aviso de Mercado Pago (webhook). Del aviso solo se usa el número: el pago se
- * vuelve a leer de la API de Mercado Pago, así que un aviso falso no entrega nada.
- */
-export async function handlePaymentNotice(rawId: string) {
-  const paymentId = normalizePaymentId(rawId);
-  if (!paymentId) return;
-  const result = await confirmPayment(paymentId, "");
-  if (!result.ok || !result.unlocked) return;
-  if (getProduct(result.productId)?.kind !== "license") return;
-  await fulfillLicense({
-    paymentId: result.paymentId || paymentId,
-    productId: result.productId,
-    account: result.account,
-    payerEmail: result.email,
-  });
-}

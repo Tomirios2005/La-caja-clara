@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { handlePaymentNotice } from "@/lib/mp.functions";
+import { handlePaymentNotice } from "@/lib/mp-notice.server";
 
 /**
  * notification_url de los cobros de licencias. Mercado Pago manda
