@@ -9,6 +9,8 @@ import { fileURLToPath } from "node:url";
 import { mergeAppEnv, projectRoot, readAppEnv } from "./with-app-env.mjs";
 
 const project = projectRoot();
+/** Bucket R2 con los instaladores. Vacío mientras R2 no esté habilitado en la cuenta. */
+const DESCARGAS_BUCKET = "";
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -93,6 +95,10 @@ function attachEntitlementsKv(root) {
       allowed_sender_addresses: ["hola@lacajaclara.com.ar"],
     },
   ];
+  // Servidor de licencias de Gestión Pro (Worker a Worker, sin salir a internet).
+  json.services = [{ binding: "LICENCIAS", service: "gestionpro-licencias" }];
+  // Instalador de Gestión Pro (pesa más que el límite de assets). Requiere R2 habilitado.
+  if (DESCARGAS_BUCKET) json.r2_buckets = [{ binding: "DESCARGAS", bucket_name: DESCARGAS_BUCKET }];
   writeFileSync(file, JSON.stringify(json, null, 2));
-  console.log("Worker KV binding ENTITLEMENTS and EMAIL attached.");
+  console.log("Worker KV binding ENTITLEMENTS, EMAIL and LICENCIAS attached.");
 }

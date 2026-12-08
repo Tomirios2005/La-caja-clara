@@ -14,7 +14,9 @@ import { Route as AguinaldoRouteImport } from './routes/aguinaldo'
 import { Route as AlquilerRouteImport } from './routes/alquiler'
 import { Route as CompararRouteImport } from './routes/comparar'
 import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as CuentaRouteImport } from './routes/cuenta'
 import { Route as FreelanceRouteImport } from './routes/freelance'
+import { Route as GestionProRouteImport } from './routes/gestion-pro'
 import { Route as GuiasRouteImport } from './routes/guias'
 import { Route as InflacionRouteImport } from './routes/inflacion'
 import { Route as LegalRouteImport } from './routes/legal'
@@ -26,8 +28,10 @@ import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as SueldoRouteImport } from './routes/sueldo'
 import { Route as TerminosRouteImport } from './routes/terminos'
 import { Route as TiendaRouteImport } from './routes/tienda'
+import { Route as DescargasArchivoRouteImport } from './routes/descargas/$archivo'
 import { Route as GuiaSlugRouteImport } from './routes/guia.$slug'
 import { Route as ProductoSlugRouteImport } from './routes/producto.$slug'
+import { Route as ApiMpAvisoRouteImport } from './routes/api/mp/aviso'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -54,9 +58,19 @@ const ContactoRoute = ContactoRouteImport.update({
   path: '/contacto',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CuentaRoute = CuentaRouteImport.update({
+  id: '/cuenta',
+  path: '/cuenta',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FreelanceRoute = FreelanceRouteImport.update({
   id: '/freelance',
   path: '/freelance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GestionProRoute = GestionProRouteImport.update({
+  id: '/gestion-pro',
+  path: '/gestion-pro',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuiasRoute = GuiasRouteImport.update({
@@ -114,6 +128,11 @@ const TiendaRoute = TiendaRouteImport.update({
   path: '/tienda',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DescargasArchivoRoute = DescargasArchivoRouteImport.update({
+  id: '/descargas/$archivo',
+  path: '/descargas/$archivo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuiaSlugRoute = GuiaSlugRouteImport.update({
   id: '/guia/$slug',
   path: '/guia/$slug',
@@ -124,6 +143,11 @@ const ProductoSlugRoute = ProductoSlugRouteImport.update({
   path: '/producto/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMpAvisoRoute = ApiMpAvisoRouteImport.update({
+  id: '/api/mp/aviso',
+  path: '/api/mp/aviso',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -131,7 +155,9 @@ export interface FileRoutesByFullPath {
   '/alquiler': typeof AlquilerRoute
   '/comparar': typeof CompararRoute
   '/contacto': typeof ContactoRoute
+  '/cuenta': typeof CuentaRoute
   '/freelance': typeof FreelanceRoute
+  '/gestion-pro': typeof GestionProRoute
   '/guias': typeof GuiasRoute
   '/inflacion': typeof InflacionRoute
   '/legal': typeof LegalRoute
@@ -143,8 +169,10 @@ export interface FileRoutesByFullPath {
   '/sueldo': typeof SueldoRoute
   '/terminos': typeof TerminosRoute
   '/tienda': typeof TiendaRoute
+  '/descargas/$archivo': typeof DescargasArchivoRoute
   '/guia/$slug': typeof GuiaSlugRoute
   '/producto/$slug': typeof ProductoSlugRoute
+  '/api/mp/aviso': typeof ApiMpAvisoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -152,7 +180,9 @@ export interface FileRoutesByTo {
   '/alquiler': typeof AlquilerRoute
   '/comparar': typeof CompararRoute
   '/contacto': typeof ContactoRoute
+  '/cuenta': typeof CuentaRoute
   '/freelance': typeof FreelanceRoute
+  '/gestion-pro': typeof GestionProRoute
   '/guias': typeof GuiasRoute
   '/inflacion': typeof InflacionRoute
   '/legal': typeof LegalRoute
@@ -164,8 +194,10 @@ export interface FileRoutesByTo {
   '/sueldo': typeof SueldoRoute
   '/terminos': typeof TerminosRoute
   '/tienda': typeof TiendaRoute
+  '/descargas/$archivo': typeof DescargasArchivoRoute
   '/guia/$slug': typeof GuiaSlugRoute
   '/producto/$slug': typeof ProductoSlugRoute
+  '/api/mp/aviso': typeof ApiMpAvisoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -174,7 +206,9 @@ export interface FileRoutesById {
   '/alquiler': typeof AlquilerRoute
   '/comparar': typeof CompararRoute
   '/contacto': typeof ContactoRoute
+  '/cuenta': typeof CuentaRoute
   '/freelance': typeof FreelanceRoute
+  '/gestion-pro': typeof GestionProRoute
   '/guias': typeof GuiasRoute
   '/inflacion': typeof InflacionRoute
   '/legal': typeof LegalRoute
@@ -186,8 +220,10 @@ export interface FileRoutesById {
   '/sueldo': typeof SueldoRoute
   '/terminos': typeof TerminosRoute
   '/tienda': typeof TiendaRoute
+  '/descargas/$archivo': typeof DescargasArchivoRoute
   '/guia/$slug': typeof GuiaSlugRoute
   '/producto/$slug': typeof ProductoSlugRoute
+  '/api/mp/aviso': typeof ApiMpAvisoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -197,7 +233,9 @@ export interface FileRouteTypes {
     | '/alquiler'
     | '/comparar'
     | '/contacto'
+    | '/cuenta'
     | '/freelance'
+    | '/gestion-pro'
     | '/guias'
     | '/inflacion'
     | '/legal'
@@ -209,8 +247,10 @@ export interface FileRouteTypes {
     | '/sueldo'
     | '/terminos'
     | '/tienda'
+    | '/descargas/$archivo'
     | '/guia/$slug'
     | '/producto/$slug'
+    | '/api/mp/aviso'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -218,7 +258,9 @@ export interface FileRouteTypes {
     | '/alquiler'
     | '/comparar'
     | '/contacto'
+    | '/cuenta'
     | '/freelance'
+    | '/gestion-pro'
     | '/guias'
     | '/inflacion'
     | '/legal'
@@ -230,8 +272,10 @@ export interface FileRouteTypes {
     | '/sueldo'
     | '/terminos'
     | '/tienda'
+    | '/descargas/$archivo'
     | '/guia/$slug'
     | '/producto/$slug'
+    | '/api/mp/aviso'
   id:
     | '__root__'
     | '/'
@@ -239,7 +283,9 @@ export interface FileRouteTypes {
     | '/alquiler'
     | '/comparar'
     | '/contacto'
+    | '/cuenta'
     | '/freelance'
+    | '/gestion-pro'
     | '/guias'
     | '/inflacion'
     | '/legal'
@@ -251,8 +297,10 @@ export interface FileRouteTypes {
     | '/sueldo'
     | '/terminos'
     | '/tienda'
+    | '/descargas/$archivo'
     | '/guia/$slug'
     | '/producto/$slug'
+    | '/api/mp/aviso'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -261,7 +309,9 @@ export interface RootRouteChildren {
   AlquilerRoute: typeof AlquilerRoute
   CompararRoute: typeof CompararRoute
   ContactoRoute: typeof ContactoRoute
+  CuentaRoute: typeof CuentaRoute
   FreelanceRoute: typeof FreelanceRoute
+  GestionProRoute: typeof GestionProRoute
   GuiasRoute: typeof GuiasRoute
   InflacionRoute: typeof InflacionRoute
   LegalRoute: typeof LegalRoute
@@ -273,8 +323,10 @@ export interface RootRouteChildren {
   SueldoRoute: typeof SueldoRoute
   TerminosRoute: typeof TerminosRoute
   TiendaRoute: typeof TiendaRoute
+  DescargasArchivoRoute: typeof DescargasArchivoRoute
   GuiaSlugRoute: typeof GuiaSlugRoute
   ProductoSlugRoute: typeof ProductoSlugRoute
+  ApiMpAvisoRoute: typeof ApiMpAvisoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -314,11 +366,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cuenta': {
+      id: '/cuenta'
+      path: '/cuenta'
+      fullPath: '/cuenta'
+      preLoaderRoute: typeof CuentaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/freelance': {
       id: '/freelance'
       path: '/freelance'
       fullPath: '/freelance'
       preLoaderRoute: typeof FreelanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gestion-pro': {
+      id: '/gestion-pro'
+      path: '/gestion-pro'
+      fullPath: '/gestion-pro'
+      preLoaderRoute: typeof GestionProRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guias': {
@@ -398,6 +464,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TiendaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/descargas/$archivo': {
+      id: '/descargas/$archivo'
+      path: '/descargas/$archivo'
+      fullPath: '/descargas/$archivo'
+      preLoaderRoute: typeof DescargasArchivoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guia/$slug': {
       id: '/guia/$slug'
       path: '/guia/$slug'
@@ -412,6 +485,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductoSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/mp/aviso': {
+      id: '/api/mp/aviso'
+      path: '/api/mp/aviso'
+      fullPath: '/api/mp/aviso'
+      preLoaderRoute: typeof ApiMpAvisoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -421,7 +501,9 @@ const rootRouteChildren: RootRouteChildren = {
   AlquilerRoute: AlquilerRoute,
   CompararRoute: CompararRoute,
   ContactoRoute: ContactoRoute,
+  CuentaRoute: CuentaRoute,
   FreelanceRoute: FreelanceRoute,
+  GestionProRoute: GestionProRoute,
   GuiasRoute: GuiasRoute,
   InflacionRoute: InflacionRoute,
   LegalRoute: LegalRoute,
@@ -433,8 +515,10 @@ const rootRouteChildren: RootRouteChildren = {
   SueldoRoute: SueldoRoute,
   TerminosRoute: TerminosRoute,
   TiendaRoute: TiendaRoute,
+  DescargasArchivoRoute: DescargasArchivoRoute,
   GuiaSlugRoute: GuiaSlugRoute,
   ProductoSlugRoute: ProductoSlugRoute,
+  ApiMpAvisoRoute: ApiMpAvisoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

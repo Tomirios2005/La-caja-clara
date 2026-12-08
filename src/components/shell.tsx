@@ -20,6 +20,7 @@ const LINKS = [
   ...(SHOW_STORE
     ? [{ to: "/tienda" as const, label: "Tienda", match: (path: string) => path === "/tienda" || path.startsWith("/producto/") }]
     : []),
+  { to: "/gestion-pro" as const, label: "Gestión Pro", match: (path: string) => path === "/gestion-pro" },
   { to: "/guias" as const, label: "Guías", match: (path: string) => path === "/guias" || path.startsWith("/guia/") },
   { to: "/preguntas" as const, label: "Preguntas", match: (path: string) => path === "/preguntas" },
 ];
@@ -114,7 +115,7 @@ function TopLink({
   active,
   children,
 }: {
-  to: "/tienda" | "/guias" | "/preguntas";
+  to: "/tienda" | "/gestion-pro" | "/guias" | "/preguntas";
   active: boolean;
   children: ReactNode;
 }) {
@@ -202,6 +203,7 @@ function MobileLink({
     | "/inflacion"
     | "/monotributo"
     | "/freelance"
+    | "/gestion-pro"
     | "/comparar"
     | "/tienda"
     | "/guias"
@@ -257,6 +259,9 @@ function Footer() {
                 Tienda
               </Link>
             ) : null}
+            <Link to="/gestion-pro" className="text-muted hover:text-ink">
+              Gestión Pro
+            </Link>
             <Link to="/guias" className="text-muted hover:text-ink">
               Guías
             </Link>

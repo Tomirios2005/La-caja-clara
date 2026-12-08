@@ -87,8 +87,9 @@ function NosotrosPage() {
           <p>
             Si una cuenta no te cierra, contrastala con el recibo o con ARCA antes de decidir. Lo
             que escribís en una calculadora no se manda a un servidor. Si entrás con Google, en el
-            servidor solo se guardan el correo y las compras ya confirmadas por Mercado Pago, para
-            abrirlas en otro equipo.
+            servidor se guardan el correo y las compras ya confirmadas por Mercado Pago, para
+            abrirlas en otro equipo; si comprás una licencia de Gestión Pro, también los datos del
+            negocio que cargás para la licencia.
           </p>
           <p>
             Para una consulta o una sugerencia de mejora, el correo es{" "}

@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import { BuyBox } from "@/components/buy-box";
 import { PlanTool } from "@/components/plan-tool";
 import { QuoteTool } from "@/components/quote-tool";
@@ -39,6 +39,8 @@ function ProductoPage() {
       </Shell>
     );
   }
+
+  if (product.kind === "license") return <Navigate to="/gestion-pro" replace />;
 
   return (
     <Shell>

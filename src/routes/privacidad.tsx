@@ -128,6 +128,16 @@ function PrivacidadPage() {
             almacenamiento local de ese navegador. No guardamos la tarjeta ni la clave de Mercado
             Pago: el cobro lo hace Mercado Pago.
           </p>
+          <h2 className="pt-4 font-serif text-2xl">Licencias de Gestión Pro</h2>
+          <p>
+            Para comprar una licencia de Gestión Pro pedimos nombre y apellido, nombre del negocio,
+            CUIT o DNI y teléfono. Se guardan en tu cuenta junto con las claves que compraste y el
+            número de operación de Mercado Pago, y se cargan en el servidor de licencias de Gestión
+            Pro para identificar la licencia. Los usamos para entregarte la clave, darte soporte y
+            recuperarla si la perdés. No los vendemos ni los usamos para publicidad. Podés
+            corregirlos desde Mi cuenta, y pedir que los borremos escribiendo a
+            hola@lacajaclara.com.ar.
+          </p>
           <h2 className="pt-4 font-serif text-2xl">Formulario de contacto</h2>
           <p>
             Si escribís por el formulario, recibimos el nombre, el correo y el mensaje que mandes,
