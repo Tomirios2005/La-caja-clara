@@ -21,7 +21,7 @@ export const GESTION_PRO = {
    * Para publicar una versión: subir el .exe al bucket y cambiar trialFile y trialVersion.
    * trialUrl vacío = la página muestra "próximamente".
    */
-  trialUrl: "",
+  trialUrl: "/descargas/gestion-pro",
   trialFile: "GestionPro-Setup-1.3.1.exe",
   trialVersion: "1.3.1",
   trialDays: 15,

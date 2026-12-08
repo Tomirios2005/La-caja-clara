@@ -10,7 +10,7 @@ import { mergeAppEnv, projectRoot, readAppEnv } from "./with-app-env.mjs";
 
 const project = projectRoot();
 /** Bucket R2 con los instaladores. Vacío mientras R2 no esté habilitado en la cuenta. */
-const DESCARGAS_BUCKET = "";
+const DESCARGAS_BUCKET = "gestionpro-descargas";
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
