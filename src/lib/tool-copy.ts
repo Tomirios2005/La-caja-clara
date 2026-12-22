@@ -1,14 +1,17 @@
 import type { Follow, ProseSection } from "@/components/reading";
-import { TOOL_EXTRA } from "./tool-long";
+import { SOURCES, type Source } from "@/lib/sources";
 
-export const TOOL_COPY: Record<string, { sections: ProseSection[]; follow: Follow[] }> = {
+type ToolCopy = { sections: ProseSection[]; follow: Follow[]; sources?: Source[] };
+
+/** Las cifras que cambian mes a mes van como {{token}}: ver live-text.ts. */
+export const TOOL_COPY: Record<string, ToolCopy> = {
   sueldo: {
     sections: [
       {
-        h: "Del bruto a la mano, paso a paso",
+        h: "Del bruto a la mano",
         paragraphs: [
-          "El sueldo bruto es la remuneración antes de los aportes del trabajador. En el régimen general se retienen tres conceptos sobre esa base: 11% de jubilación (SIPA), 3% al INSSJP, que en el recibo figura como PAMI, y 3% de obra social. Son 17 puntos. Caja Clara aplica esos tres porcentajes y, si lo pedís, la cuota sindical que indiques.",
-          "Un no remunerativo —presentismo u otro ítem que en tu recibo no aporta— se suma después de los descuentos. No entra en la base. Si no estás seguro de que el concepto sea no remunerativo, dejalo en cero: meterlo ahí infla el neto.",
+          "Del sueldo bruto se descuentan tres aportes: 11% de jubilación, 3% de PAMI (INSSJP en el recibo) y 3% de obra social. Son 17 puntos. Si activás la cuota sindical, se suma el porcentaje que cargues, calculado sobre el bruto.",
+          "Lo no remunerativo se suma al final, porque no lleva aportes. Si no sabés si un plus es remunerativo, fijate en qué columna del recibo está y, mientras tanto, dejalo en cero: cargarlo mal infla el neto.",
         ],
         example: {
           title: "Bruto de $1.200.000, sin sindicato",
@@ -21,23 +24,25 @@ export const TOOL_COPY: Record<string, { sections: ProseSection[]; follow: Follo
         },
       },
       {
-        h: "El tope de la base imponible",
+        h: "Sueldos por encima del tope",
         paragraphs: [
-          "Los tres aportes no se calculan sobre un bruto infinito. Hay una base imponible máxima. En la referencia de {{baseMes}} que muestra el sitio, ese tope es ${{baseMax}}. Si cobrás más, jubilación, PAMI y obra social se calculan sobre el tope, no sobre todo el sueldo. El resto llega sin ese 17%.",
-          "La base no sale de una serie automática, a diferencia del salario mínimo. Es una referencia publicada para el mes. Si tu recibo usa otro tope, manda el recibo. Un bruto de $6.000.000, con este tope, aporta alrededor de ${{aporteTope}} y deja cerca de ${{netoAlto}} en mano, antes de Ganancias y de cualquier otro descuento.",
+          "Los aportes se calculan hasta una base máxima que ANSES actualiza por resolución. La de {{baseMes}} es de ${{baseMax}}. Un bruto de $6.000.000 aporta ${{aporteTope}} y deja cerca de ${{netoAlto}}, antes de Ganancias. Si tu recibo es de otro mes, puede tener otro tope.",
         ],
       },
       {
-        h: "Lo que esta cuenta deja afuera",
+        h: "Qué no descuenta",
         paragraphs: [
-          "No calcula Impuesto a las Ganancias de cuarta categoría. Si el recibo tiene esa retención, el depósito es menor. Tampoco entran embargos, cuotas de préstamos, adelantos ni un descuento de convenio que no sea la cuota sindical que cargaste.",
-          "Las contribuciones patronales las paga la empresa encima del bruto. Según actividad y tamaño andan cerca del 18% o del 20,40%. Sobre $1.200.000, el costo empresa ronda $1.416.000 o $1.444.800. Ese dinero no sale de tu neto. Sirve para comparar una oferta en relación de dependencia con facturar por tu cuenta: el freelance no tiene a nadie poniendo esa parte.",
+          "No calcula Ganancias, porque depende de tus deducciones y de lo que cobraste en el año. Tampoco ve préstamos, embargos, adelantos ni descuentos propios del convenio. Si los tres aportes coinciden con tu recibo y el neto no, la diferencia está en uno de esos renglones.",
         ],
       },
       {
-        h: "Cómo contrastarlo con el recibo",
-        paragraphs: [
-          "Buscá la remuneración bruta, la columna de descuentos y el neto. Si jubilación, PAMI y obra social no dan 11, 3 y 3 sobre el bruto, puede ser el tope, un concepto no remunerativo o un código del convenio. La calculadora sirve para leer una oferta y entender el esquema. El recibo de tu empleador es el documento.",
+        h: "Qué preguntar antes de aceptar una oferta",
+        paragraphs: ["Un bruto solo no alcanza para saber cuánto vas a cobrar. Pedí estos datos:"],
+        items: [
+          "Si el número que te dicen es bruto o neto.",
+          "Qué parte es no remunerativa.",
+          "Qué convenio se aplica y si descuentan sindicato.",
+          "El neto estimado con Ganancias, si el sueldo es alto.",
         ],
       },
     ],
@@ -45,16 +50,18 @@ export const TOOL_COPY: Record<string, { sections: ProseSection[]; follow: Follo
       { label: "Cómo leer el recibo", to: "/guia/$slug", slug: "leer-el-recibo" },
       { label: "La base imponible, con más detalle", to: "/guia/$slug", slug: "base-imponible" },
       { label: "Por qué no calculamos Ganancias", to: "/guia/$slug", slug: "ganancias-cuarta" },
+      { label: "Cuánto le cuesta tu sueldo a la empresa", to: "/guia/$slug", slug: "costo-empresa" },
       { label: "Comparar dos ofertas", to: "/comparar" },
     ],
+    sources: [SOURCES.baseAnses, SOURCES.jubilaciones, SOURCES.obrasSociales],
   },
   aguinaldo: {
     sections: [
       {
-        h: "Qué semestre y qué sueldo",
+        h: "Cómo se calcula",
         paragraphs: [
-          "El sueldo anual complementario se paga en dos mitades. La de junio mira lo devengado de enero a junio. La de diciembre, de julio a diciembre. La base legal es la mayor remuneración mensual del semestre, y el aguinaldo bruto es la mitad de esa cifra. No es el promedio y no es el sueldo de este mes si en el semestre hubo uno más alto, por un retroactivo o por horas extra.",
-          "Si trabajaste el semestre completo, no hay prorrateo. Si no, la mitad se multiplica por el tiempo trabajado sobre el semestre. La calculadora usa meses enteros sobre seis. Si entraste un 10 de marzo, la cuenta fina del recibo es por días, no por «cuatro meses» redondos. El resultado de acá es una estimación para planear, no la liquidación.",
+          "El aguinaldo, o sueldo anual complementario, es la mitad del mes más alto del semestre. El de junio mira de enero a junio y vence el 30 de junio. El de diciembre mira de julio a diciembre y vence el 18 de diciembre.",
+          "Sobre ese importe se descuentan los mismos aportes que en un sueldo: el 17%. Por eso no llega medio sueldo entero a la mano.",
         ],
         example: {
           title: "Mejor bruto $1.200.000, semestre completo",
@@ -67,26 +74,41 @@ export const TOOL_COPY: Record<string, { sections: ProseSection[]; follow: Follo
         },
       },
       {
-        h: "El recibo de aguinaldo también aporta",
+        h: "Qué mes cargar",
         paragraphs: [
-          "Sobre el SAC bruto se retienen los mismos aportes del trabajador que sobre un sueldo: 11% de jubilación, 3% de PAMI y 3% de obra social, dentro de la base imponible. Por eso el depósito no es «la mejor remuneración dividida dos». La calculadora no descuenta cuota sindical ni Impuesto a las Ganancias. Si junio o diciembre traen esa retención, vas a cobrar menos.",
-          "Cargá la mejor remuneración del semestre, no el básico si hubo un plus que también cuenta. Si el empleador ya adelantó una parte, el recibo manda y esta cuenta va a quedar alta.",
+          "No es el sueldo de este mes ni un promedio: es el más alto del semestre. La ley toma la mayor remuneración mensual por todo concepto, así que ese mes puede ser uno con horas extra, comisiones, vacaciones o un retroactivo. Revisá los seis recibos antes de cargarlo.",
+        ],
+      },
+      {
+        h: "Si no trabajaste los seis meses",
+        paragraphs: [
+          "Corresponde la parte proporcional. La calculadora cuenta meses enteros: con tres meses, la mitad de lo que daría el semestre completo. El recibo puede contar días, así que si entraste a mitad de mes va a haber una diferencia chica. Si te vas del trabajo, el aguinaldo proporcional se paga en la liquidación final.",
+        ],
+      },
+      {
+        h: "Por qué el depósito puede ser menor",
+        paragraphs: ["La calculadora descuenta solo los aportes. Fijate si en tu caso también hay:"],
+        items: [
+          "Retención de Ganancias, que puede caer sobre el aguinaldo.",
+          "Cuota sindical, si tu gremio la descuenta del aguinaldo.",
+          "Un adelanto que ya cobraste.",
         ],
       },
     ],
     follow: [
-      { label: "Guía del SAC", to: "/guia/$slug", slug: "aguinaldo-sac" },
-      { label: "Volver al sueldo del mes", to: "/sueldo" },
+      { label: "Pasar el sueldo mensual a mano", to: "/sueldo" },
       { label: "Vacaciones y antigüedad", to: "/guia/$slug", slug: "vacaciones" },
+      { label: "Horas extra", to: "/guia/$slug", slug: "horas-extra" },
+      { label: "Ganancias en el sueldo", to: "/guia/$slug", slug: "ganancias-cuarta" },
     ],
+    sources: [{ ...SOURCES.lct, label: "Ley de Contrato de Trabajo, artículos 121 a 123 (argentina.gob.ar)" }],
   },
   alquiler: {
     sections: [
       {
-        h: "Medilo contra el neto",
+        h: "Qué hace la cuenta",
         paragraphs: [
-          "El contrato habla de un monto. Tu vida habla del dinero que llega. Si comparás el alquiler con el bruto, el porcentaje miente para abajo: el 17% de aportes ya se fue antes de pagar el alquiler. Cargá el neto de la calculadora de sueldo, o el número que de verdad se deposita si tu recibo tiene Ganancias u otros descuentos.",
-          "El 30% del neto es una regla vieja de presupuesto familiar, no un artículo de la ley de alquileres. Por debajo suele haber aire para comida, transporte y salud. Arriba del 40% el resto queda apretado en casi cualquier ciudad. No es un veredicto para firmar o no firmar: es una alarma antes de comprometer el mes.",
+          "Aplica el aumento que escribís al alquiler de hoy y compara el resultado con tu sueldo en mano. Usá el neto, no el bruto: el 17% de aportes ya se fue antes de pagar el alquiler. Si te descuentan Ganancias o un préstamo, cargá lo que de verdad te depositan.",
         ],
         example: {
           title: "Alquiler $450.000, aumento 10%, neto $996.000",
@@ -98,90 +120,116 @@ export const TOOL_COPY: Record<string, { sections: ProseSection[]; follow: Follo
         },
       },
       {
-        h: "El porcentaje del contrato lo ponés vos",
+        h: "De dónde sacar el porcentaje",
         paragraphs: [
-          "Esta página no busca el índice de tu contrato. Si el ajuste dice IPC, Casa Propia, ICL u otro, el número que corresponde es el que publique ese índice en la fecha de tu cláusula. Podés mirar el ritmo reciente del IPC nacional en la calculadora de inflación y escribir acá ese porcentaje, sabiendo que tu cláusula puede usar otro índice o el IPC de un mes puntual, no el promedio que te quede cómodo.",
-          "Un aumento chico y frecuente no se siente igual que el mismo porcentaje una vez por año. Si el alquiler se ajusta y el sueldo no, el peso sobre el neto sube aunque no te mudes. Para ver esa repetición, la proyección de inflación aplica el ritmo mes a mes, en compuesto.",
+          "Del contrato. La cláusula dice qué índice se usa, cada cuánto se ajusta y qué meses se toman. Si es el IPC, la calculadora de inflación te da la variación entre dos meses publicados. Si es el ICL, Casa Propia u otro, buscalo en la página del organismo que lo publica.",
+          "Si el ajuste acumula varios meses, no sumes los porcentajes: tres meses de 2% dan 6,12%.",
+        ],
+      },
+      {
+        h: "Expensas y otros gastos fijos",
+        paragraphs: [
+          "La cuenta mira solo el monto que cargás. Para ver el costo completo, sumale las expensas y los impuestos que pagás todos los meses al resultado, no al alquiler inicial: el aumento del contrato no se aplica a las expensas. Con $80.000 de expensas, el ejemplo pasa de 49,7% a 57,7% del neto.",
         ],
       },
     ],
     follow: [
-      { label: "Alquiler y sueldo, la guía", to: "/guia/$slug", slug: "alquiler-y-sueldo" },
-      { label: "Leer el IPC", to: "/guia/$slug", slug: "leer-el-ipc" },
-      { label: "Proyectar el monto", to: "/inflacion" },
+      { label: "Alquiler y sueldo, la guía completa", to: "/guia/$slug", slug: "alquiler-y-sueldo" },
+      { label: "Calcular la variación del IPC", to: "/inflacion" },
+      { label: "Pasar el bruto a neto", to: "/sueldo" },
     ],
   },
   inflacion: {
     sections: [
       {
-        h: "Variación mensual e índice no son lo mismo",
+        h: "Dos cuentas distintas",
         paragraphs: [
-          "El IPC nivel general es un número índice. Con la base de diciembre de 2016, ese mes vale 100. Si el índice pasa de 100 a 102, los precios que mide el INDEC subieron 2% en el mes. La variación es (índice de este mes − índice del mes anterior) / índice del mes anterior. Caja Clara no inventa el índice ni lo suaviza: la serie sale de la publicación oficial.",
-          "La proyección de arriba no pronostica. Toma un ritmo mensual que vos podés cambiar y lo repite. El último dato publicado no es una promesa del mes que viene. Sirve para una pregunta concreta: si este ritmo siguiera, cuánta plata haría falta para comprar lo mismo.",
+          "La primera proyecta: toma un ritmo mensual y lo repite los meses que elijas. Arranca con el último dato del INDEC, pero podés cambiarlo. No es un pronóstico. Sirve para ver qué pasaría con un sueldo o un presupuesto congelado si los precios siguieran así.",
+          "La segunda mira para atrás: convierte un monto entre dos meses ya publicados. Divide el índice de llegada por el de origen y multiplica. Es la que sirve para actualizar un precio viejo o para un ajuste que ya ocurrió.",
         ],
       },
       {
-        h: "Por qué no se suman los porcentajes",
+        h: "Índice y variación no son lo mismo",
         paragraphs: [
-          "Doce meses al 2% no son 24%. Cada mes el aumento se aplica sobre el monto ya aumentado. Es interés compuesto: 1,02 elevado a la 12 da cerca de 1,268. Cien mil pesos de hoy, a ese ritmo parejo, piden alrededor de $126.800 dentro de un año para comprar lo mismo. La otra línea de la cuenta es la inversa: si el monto queda congelado, su poder de compra cae.",
-          "El IPC nacional pondera una canasta de hogares urbanos de todo el país. Si tu gasto fuerte es el alquiler y el contrato se ajusta por otro índice, tu mes no tiene por qué dar el mismo porcentaje. La herramienta de fechas de más abajo convierte un monto entre dos meses publicados, sin suponer un ritmo futuro.",
+          "El IPC es un número índice: diciembre de 2016 vale 100. Lo que sale en las noticias es la variación, es decir, cuánto cambió ese número. Si el índice pasa de 100 a 102, los precios subieron 2%.",
+          "Los porcentajes de varios meses no se suman, porque cada aumento se aplica sobre un precio que ya subió.",
         ],
         example: {
-          title: "2% mensual, parejo, durante 12 meses",
+          title: "2% mensual durante 12 meses, sobre $100.000",
           rows: [
-            { label: "Suma simple", value: "24%" },
-            { label: "Compuesto", value: "cerca de 26,8%" },
-            { label: "$100.000 pasan a valer, en poder de compra", value: "cerca de $78.800" },
+            { label: "Sumando los porcentajes (mal)", value: "24%" },
+            { label: "Encadenados", value: "26,8%" },
             { label: "Para comprar lo mismo", value: "cerca de $126.800" },
+            { label: "Lo que valen $100.000 congelados", value: "cerca de $78.800" },
           ],
         },
       },
+      {
+        h: "Por qué tu gasto puede subir distinto",
+        paragraphs: [
+          "El IPC nacional es un promedio de los hogares urbanos del país. Si gastás más que el promedio en alquiler, colegio o transporte, tu mes puede ir por otro lado. Para un contrato, además, vale el índice que nombra la cláusula, que puede ser otro o el de otro mes.",
+        ],
+      },
     ],
     follow: [
-      { label: "Cómo leer el IPC", to: "/guia/$slug", slug: "leer-el-ipc" },
       { label: "Pasar el porcentaje al alquiler", to: "/alquiler" },
+      { label: "Qué índice corresponde a tu contrato", to: "/guia/$slug", slug: "alquiler-y-sueldo" },
       { label: "Fuentes de la serie", to: "/legal" },
     ],
+    sources: [SOURCES.ipc],
   },
   monotributo: {
     sections: [
       {
-        h: "La categoría sale de doce meses, no de este mes",
+        h: "Cómo se elige la categoría",
         paragraphs: [
-          "El monotributo encuadra por los ingresos brutos de los últimos doce meses, entre otros parámetros. Un mes flojo no baja la categoría si el año fue alto. Un buen trimestre puede empujarte aunque ahora estés sin trabajo. La calculadora busca el primer tope de la tabla que alcanza para cubrir lo que cargaste.",
-          "Esta cuenta mira solo la facturación. ARCA también puede mirar la superficie afectada, la energía eléctrica consumida y los alquileres devengados. Manda el parámetro que te deje en la categoría más alta. Si tenés un local, la categoría de la tabla puede no ser la tuya.",
+          "Se suma lo que facturaste en los últimos doce meses y se busca la primera categoría cuyo tope alcanza. Un mes flojo no te baja si el año fue bueno. El margen que ves es lo que todavía podés facturar sin pasar de letra por ingresos.",
         ],
         example: {
-          title: "$18.000.000 facturados, cuadro desde el 1/08/2026",
+          title: "$18.000.000 facturados, cuadro desde el {{monoDesde}}",
           rows: [
-            { label: "Categoría", value: "C" },
-            { label: "Tope de la C", value: "$24.670.494" },
-            { label: "Cuota servicios", value: "$66.020,12" },
-            { label: "Cuota venta de cosas", value: "$64.530,58" },
+            { label: "Categoría", value: "{{ejCat}}" },
+            { label: "Tope", value: "${{ejTope}}" },
+            { label: "Cuota servicios", value: "${{ejServicios}}" },
+            { label: "Cuota venta de cosas", value: "${{ejBienes}}" },
           ],
         },
       },
       {
-        h: "Servicios y bienes no pagan siempre igual",
+        h: "La facturación no es lo único",
         paragraphs: [
-          "En las categorías A y B la cuota de servicios y la de venta de cosas coinciden. Desde la C se separan: prestar servicios paga más que vender bienes en la misma letra. La cuota de la tabla es la integral publicada, con impuesto, obra social y aporte previsional. Si estás exceptuado de alguno, vas a pagar menos que el número de acá. Si tenés deuda, vas a pagar más. La calculadora no entra a tu cuenta corriente de ARCA.",
-          "Pasar el tope de la K deja el monotributo. Ahí el problema no es la cuota del mes: es el régimen. Por eso el resultado dice responsable inscripto en lugar de inventar una letra L. Los topes y las cuotas se actualizan dos veces por año. El cuadro de esta página es el vigente desde el 1 de agosto de 2026, leído de la publicación de ARCA, con un respaldo si esa página no responde.",
+          "ARCA también mira la superficie del local, la energía eléctrica y los alquileres del año. Manda el dato que te deje en la categoría más alta. Si trabajás en un local, compará esos límites en la guía antes de dar por buena esta letra.",
+        ],
+      },
+      {
+        h: "Por qué tu cuota puede ser otra",
+        paragraphs: ["La tabla muestra la cuota completa: impuesto, jubilación y obra social. La tuya puede cambiar si:"],
+        items: [
+          "Ya aportás por un empleo en relación de dependencia o estás exceptuado de alguna parte.",
+          "Sumaste familiares a la obra social: se paga un aporte más por cada uno.",
+          "Tenés deuda o un plan de pagos.",
+        ],
+      },
+      {
+        h: "Cuándo se cambia",
+        paragraphs: [
+          "La recategorización se hace en febrero y en agosto, hasta el día 5. Si seguís en la misma letra, no hay que hacer nada. Por encima del tope de la K ya no hay categoría siguiente y corresponde el régimen general.",
         ],
       },
     ],
     follow: [
-      { label: "Qué mira el monotributo además de la cuota", to: "/guia/$slug", slug: "monotributo-en-la-practica" },
-      { label: "Cuándo recategorizar", to: "/guia/$slug", slug: "recategorizacion" },
+      { label: "Los cuatro parámetros, con sus límites", to: "/guia/$slug", slug: "escala-monotributo" },
+      { label: "Cómo recategorizarte", to: "/guia/$slug", slug: "recategorizacion" },
       { label: "Pasar la cuota a una tarifa por hora", to: "/freelance" },
     ],
+    sources: [SOURCES.categorias, SOURCES.recategorizacion],
   },
   freelance: {
     sections: [
       {
-        h: "La tarifa sale de las horas que se cobran",
+        h: "Cómo sale la tarifa",
         paragraphs: [
-          "La cuenta suma tres cosas: el neto que querés en el banco, la cuota del monotributo y los gastos fijos del mes (herramientas, internet, contador). Ese total hay que juntarlo solo con las horas facturables. Las horas de la semana se pasan a mes con 4,33 semanas, y se les resta el porcentaje que no se cobra: mails, presupuestos, reuniones, arreglos.",
-          "Cobrar las 40 horas de la semana es la forma más común de terminar ganando menos que en relación de dependencia. Esas horas existen, pero el cliente no las paga. Si el porcentaje no cobrado está en cero, la tarifa queda linda y el mes no cierra.",
+          "Se suma lo que querés que te quede, la cuota del monotributo y los gastos fijos. Ese total se divide por las horas que de verdad cobrás. Las horas por semana se pasan a mes con 4,33, porque un año tiene 52 semanas y no 48.",
         ],
         example: {
           title: "Los valores iniciales de esta página",
@@ -194,26 +242,41 @@ export const TOOL_COPY: Record<string, { sections: ProseSection[]; follow: Follo
         },
       },
       {
-        h: "Lo que una hora no cubre",
+        h: "Las horas que nadie paga",
         paragraphs: [
-          "La tarifa de arriba no reserva vacaciones, enfermedad ni un mes sin clientes, salvo que los hayas metido en el neto o en los gastos. Un empleo suma aguinaldo y vacaciones pagas. Para acercarte a eso, el año del freelance tiene que rendir más que doce meses del neto deseado. La comparación completa está en la guía de sueldo contra factura.",
-          "El dólar es opcional y es el que uses con ese cliente: oficial, MEP o el pactado. Caja Clara no trae una cotización. La cuota conviene sacarla de la calculadora de monotributo con tu facturación de doce meses, no con la categoría que te gustaría pagar.",
+          "Presupuestar, contestar mails, facturar y corregir también es trabajo. Si trabajás 35 horas por semana y un cuarto se va en eso, cobrás unas 114 horas por mes, no 151. Dejar ese porcentaje en cero da una tarifa más baja que no cubre el mes. Si no sabés cuánto es, anotá tus horas durante dos semanas.",
+        ],
+      },
+      {
+        h: "Lo que tenés que sumar vos",
+        paragraphs: ["La tarifa no reserva nada para los meses en que no entra plata. Para cubrirlos, subí el neto que querés o bajá las horas. Tené en cuenta:"],
+        items: [
+          "Vacaciones, enfermedad y meses sin clientes.",
+          "El equivalente a un aguinaldo, si venís de un empleo.",
+          "Ingresos Brutos, si en tu provincia lo pagás aparte del monotributo.",
+          "Una categoría más alta, si este trabajo te hace pasar de letra.",
+        ],
+      },
+      {
+        h: "De la hora al presupuesto",
+        paragraphs: [
+          "Al cliente le conviene ver un precio por proyecto, con qué incluye, qué no, plazo y cuántas correcciones entran. Contá también las reuniones: si no están en las horas del proyecto, las terminás regalando. El campo del dólar es opcional y usa la cotización que vos cargues.",
         ],
       },
     ],
     follow: [
-      { label: "Cuánto cobrar por hora", to: "/guia/$slug", slug: "cuanto-cobrar" },
       { label: "Sueldo o factura", to: "/guia/$slug", slug: "sueldo-o-factura" },
-      { label: "Categoría y cuota", to: "/monotributo" },
+      { label: "Buscar tu categoría y tu cuota", to: "/monotributo" },
+      { label: "Proyectar un precio congelado", to: "/inflacion" },
     ],
+    sources: [SOURCES.categorias],
   },
   comparar: {
     sections: [
       {
-        h: "Primero el neto, después el viaje",
+        h: "Cómo se comparan",
         paragraphs: [
-          "Un bruto más alto puede dejar menos plata si el viaje se come la diferencia o si las horas son muchas más. Cada oferta se pasa a neto con los mismos aportes de la calculadora de sueldo (11% + 3% + 3%, sin sindicato y sin Ganancias). A ese neto se le resta lo que gastás para ir y no te reintegran. El resultado se divide por las horas del mes.",
-          "La hora es la que decide cuando las jornadas no son iguales. La diferencia en el bolsillo es la que decide cuando lo que te importa es llegar a fin de mes, aunque una hora salga un poco menos.",
+          "Cada bruto se pasa a neto con el 17% de aportes. Después se resta lo que gastás para ir a trabajar y el resultado se divide por las horas del mes.",
         ],
         example: {
           title: "Los valores iniciales",
@@ -226,22 +289,32 @@ export const TOOL_COPY: Record<string, { sections: ProseSection[]; follow: Follo
         },
       },
       {
-        h: "Lo que las dos ofertas esconden",
+        h: "Más por hora o más por mes",
         paragraphs: [
-          "Ninguna de las dos columnas suma aguinaldo, vacaciones, obra social mejor o peor, ni un bono. Tampoco resta Ganancias: si una oferta entra en el impuesto y la otra no, el neto real se separa más que acá. El costo empresa ni aparece, porque no es plata tuya.",
-          "Cargá las horas de tu semana real, no las del aviso. Una hora extra fija y un colectivo más caro cambian el ganador. Si estás comparando contra facturar, esta página no alcanza: ahí hay cuota, horas que no se cobran y meses flojos. Eso está en la tarifa por hora.",
+          "En el ejemplo, la B deja $96.000 más por mes, pero pide 180 horas en lugar de 160. Por eso la A paga un poco mejor la hora: $5.206 contra $5.161. El cartel marca la que paga más por hora. Si lo que necesitás es llegar a fin de mes, mirá la diferencia mensual.",
+        ],
+      },
+      {
+        h: "Qué cargar",
+        paragraphs: [
+          "Poné las horas reales, no las del aviso, con las extras fijas adentro. En viaje y viandas va solo lo que sale de tu bolsillo: si te lo reintegran, no lo cargues.",
+        ],
+      },
+      {
+        h: "Qué mirar además del número",
+        paragraphs: ["La cuenta no incluye todo lo que diferencia a dos trabajos:"],
+        items: [
+          "Ganancias, si una de las ofertas es alta.",
+          "Bonos, comisiones y cada cuánto se ajusta el sueldo.",
+          "Obra social o prepaga, y si cubre a tu familia.",
+          "Tiempo de viaje y días de trabajo remoto.",
         ],
       },
     ],
     follow: [
-      { label: "Sueldo o factura", to: "/guia/$slug", slug: "sueldo-o-factura" },
+      { label: "Comparar un sueldo con una factura", to: "/guia/$slug", slug: "sueldo-o-factura" },
       { label: "El detalle de los aportes", to: "/sueldo" },
-      { label: "Tarifa por hora", to: "/freelance" },
+      { label: "Horas extra", to: "/guia/$slug", slug: "horas-extra" },
     ],
   },
 };
-
-for (const [key, extra] of Object.entries(TOOL_EXTRA)) {
-  const page = TOOL_COPY[key];
-  if (page) page.sections.push(...extra);
-}

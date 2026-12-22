@@ -1,14 +1,22 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { AdSlot } from "@/components/ad-slot";
+import { SourceList } from "@/components/source-list";
 import { Shell } from "@/components/shell";
 import { AUTHOR, formatDate } from "@/lib/author";
 import { liveText } from "@/lib/live-text";
-import { getGuide, guideCalculator } from "@/lib/guides";
+import { getGuide, MOVED_GUIDES } from "@/lib/guides";
 import { pageHead } from "@/lib/seo";
 
 const SITE = "https://lacajaclara.com.ar";
 
 export const Route = createFileRoute("/guia/$slug")({
+  beforeLoad: ({ params }) => {
+    const moved = MOVED_GUIDES[params.slug];
+    if (moved) throw redirect({ href: moved, statusCode: 301 });
+  },
+  loader: ({ params }) => {
+    if (!getGuide(params.slug)) throw notFound();
+  },
   head: ({ params }) => {
     const guide = getGuide(params.slug);
     return pageHead({
@@ -39,23 +47,26 @@ export const Route = createFileRoute("/guia/$slug")({
     });
   },
   component: GuiaPage,
+  notFoundComponent: GuiaInexistente,
 });
+
+function GuiaInexistente() {
+  return (
+    <Shell>
+      <section className="mx-auto max-w-3xl px-4 py-16">
+        <h1 className="font-serif text-3xl">Esa guía no está</h1>
+        <Link to="/guias" className="mt-4 inline-flex min-h-11 items-center text-brass">
+          Ver las guías
+        </Link>
+      </section>
+    </Shell>
+  );
+}
 
 function GuiaPage() {
   const { slug } = Route.useParams();
   const guide = getGuide(slug);
-  if (!guide) {
-    return (
-      <Shell>
-        <section className="mx-auto max-w-3xl px-4 py-16">
-          <h1 className="font-serif text-3xl">Esa guía no está</h1>
-          <Link to="/guias" className="mt-4 inline-flex min-h-11 items-center text-brass">
-            Ver las guías
-          </Link>
-        </section>
-      </Shell>
-    );
-  }
+  if (!guide) return null;
   return (
     <Shell>
       <article className="mx-auto max-w-3xl px-4 py-8 md:px-6">
@@ -64,13 +75,8 @@ function GuiaPage() {
         <p className="mt-3 text-lg leading-relaxed text-muted">{guide.dek}</p>
         <GuideByline published={guide.published} updated={guide.updated} />
         <p className="mt-4 text-sm leading-relaxed text-muted">
-          Es una explicación del criterio que usan las calculadoras. No reemplaza un recibo, una
-          constancia de ARCA ni el asesoramiento de un contador. Las alícuotas y los topes vivos
-          están en cada herramienta, y las fuentes en{" "}
-          <Link to="/legal" className="text-brass">
-            Aviso y fuentes
-          </Link>
-          .
+          Es información general, no asesoramiento. Si no coincide con tu recibo, tu contrato o tu constancia de ARCA,
+          vale el documento.
         </p>
         {guide.sections.map((section) => (
           <section key={section.h} className="mt-8">
@@ -83,36 +89,21 @@ function GuiaPage() {
             {section.items ? (
               <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
                 {section.items.map((item) => (
-                  <li key={item.slice(0, 40)}>{item}</li>
+                  <li key={item.slice(0, 40)}>{liveText(item)}</li>
                 ))}
               </ul>
             ) : null}
           </section>
         ))}
-        {guide.sources ? (
-          <section className="mt-8">
-            <h2 className="font-serif text-2xl">Fuentes</h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
-              {guide.sources.map((source) => (
-                <li key={source.href}>
-                  <a href={source.href} className="text-brass" target="_blank" rel="noopener">
-                    {source.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
+        <SourceList sources={guide.sources} />
         <nav className="mt-10 border-t border-line pt-6" aria-label="Relacionado">
           <p className="text-xs uppercase tracking-widest text-muted">Seguir</p>
           <ul className="mt-3 space-y-2">
-            {guideCalculator(guide.slug) ? (
-              <li>
-                <Link to={guideCalculator(guide.slug)!.to} className="text-brass">
-                  {guideCalculator(guide.slug)!.label}
-                </Link>
-              </li>
-            ) : null}
+            <li>
+              <Link to={guide.calculator.to} className="text-brass">
+                {guide.calculator.label}
+              </Link>
+            </li>
             {guide.related.map((item) => (
               <li key={item.slug}>
                 <Link to="/guia/$slug" params={{ slug: item.slug }} className="text-brass">

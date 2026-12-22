@@ -113,7 +113,7 @@ function CompararPage() {
           </p>
         </Panel>
         <Note>Una hora de más o un colectivo más caro cambia el resultado. Cargá los números de tu semana real.</Note>
-        <Reading sections={TOOL_COPY.comparar.sections} follow={TOOL_COPY.comparar.follow} />
+        <Reading sections={TOOL_COPY.comparar.sections} follow={TOOL_COPY.comparar.follow} sources={TOOL_COPY.comparar.sources} />
         <div className="mt-8">
           <AdSlot slot={1} />
         </div>

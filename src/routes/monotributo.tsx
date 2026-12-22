@@ -110,7 +110,7 @@ function MonoPage() {
           </Link>
           .
         </Note>
-        <Reading sections={TOOL_COPY.monotributo.sections} follow={TOOL_COPY.monotributo.follow} />
+        <Reading sections={TOOL_COPY.monotributo.sections} follow={TOOL_COPY.monotributo.follow} sources={TOOL_COPY.monotributo.sources} />
         <div className="mt-8">
           <AdSlot slot={1} />
         </div>

@@ -35,11 +35,11 @@ const READS = [
     kicker: "Para leer",
     title: "Cómo se arma un sueldo en mano, con un ejemplo.",
     to: "/guia/$slug" as const,
-    slug: "liquidacion-de-sueldo",
+    slug: "leer-el-recibo",
   },
   {
     kicker: "Monotributo",
-    title: "La escala, letra por letra, con los topes de la tabla.",
+    title: "Cómo saber tu categoría: no alcanza con la facturación.",
     to: "/guia/$slug" as const,
     slug: "escala-monotributo",
   },
@@ -47,7 +47,7 @@ const READS = [
     kicker: "Alquiler",
     title: "El índice del contrato no es el IPC del diario.",
     to: "/guia/$slug" as const,
-    slug: "indices-del-contrato",
+    slug: "alquiler-y-sueldo",
   },
 ] as const;
 

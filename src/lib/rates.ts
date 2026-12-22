@@ -27,6 +27,8 @@ export const RATES = {
   baseMax: 4_967_183.95,
   contribucionPatronalAlta: 0.204,
   contribucionPatronalResto: 0.18,
+  /** Ley 23.660, art. 16. Va aparte de las de seguridad social. */
+  contribucionObraSocial: 0.06,
   sindicatoSugerido: 0.02,
   /** Respaldo si ARCA no responde. El cuadro vivo se lee de categorias.asp. */
   monoVigencia: "1/08/2026",

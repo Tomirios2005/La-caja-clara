@@ -68,7 +68,7 @@ function AguinaldoPage() {
           Sin sindicato y sin Ganancias. Si tu recibo de junio o diciembre trae otra retención, el depósito va a ser
           menor. <Link to="/sueldo" className="text-brass">Volver al sueldo mensual</Link>.
         </Note>
-        <Reading sections={TOOL_COPY.aguinaldo.sections} follow={TOOL_COPY.aguinaldo.follow} />
+        <Reading sections={TOOL_COPY.aguinaldo.sections} follow={TOOL_COPY.aguinaldo.follow} sources={TOOL_COPY.aguinaldo.sources} />
         <div className="mt-8">
           <AdSlot slot={1} />
         </div>

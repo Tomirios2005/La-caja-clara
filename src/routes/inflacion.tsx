@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { AdSlot } from "@/components/ad-slot";
@@ -68,11 +68,7 @@ function InflacionPage() {
         <h1 className="mt-2 font-serif text-4xl leading-tight">La misma plata, más adelante</h1>
         <p className="mt-3 leading-relaxed text-muted">
           El ritmo inicial sale del último IPC nacional publicado por el INDEC. Después podés cambiarlo: sirve para un
-          alquiler, un sueldo congelado o un presupuesto que cobrás en cuotas. Cómo se lee el índice está en{" "}
-          <Link to="/guia/$slug" params={{ slug: "leer-el-ipc" }} className="text-brass">
-            la guía del IPC
-          </Link>
-          .
+          alquiler, un sueldo congelado o un presupuesto que cobrás en cuotas.
         </p>
         {ipc.length > 0 ? (
           <Panel className="mt-6">
@@ -126,7 +122,7 @@ function InflacionPage() {
         ) : null}
         <Note>Es interés compuesto mensual, parejo. La inflación real no es una línea recta.</Note>
         <Equivalencia />
-        <Reading sections={TOOL_COPY.inflacion.sections} follow={TOOL_COPY.inflacion.follow} />
+        <Reading sections={TOOL_COPY.inflacion.sections} follow={TOOL_COPY.inflacion.follow} sources={TOOL_COPY.inflacion.sources} />
         <div className="mt-8">
           <AdSlot slot={2} />
         </div>

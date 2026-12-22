@@ -67,7 +67,7 @@ function AlquilerPage() {
           </Link>{" "}
           si el ajuste se repite y el sueldo no.
         </Note>
-        <Reading sections={TOOL_COPY.alquiler.sections} follow={TOOL_COPY.alquiler.follow} />
+        <Reading sections={TOOL_COPY.alquiler.sections} follow={TOOL_COPY.alquiler.follow} sources={TOOL_COPY.alquiler.sources} />
         <div className="mt-8">
           <AdSlot slot={0} />
         </div>

@@ -113,15 +113,17 @@ function SueldoPage() {
             </Link>
           </div>
           <Note>
-            Tu empleador, aparte, pone cerca del {formatNum(RATES.contribucionPatronalResto * 100)}% al{" "}
-            {formatNum(RATES.contribucionPatronalAlta * 100)}% de contribuciones. En un bruto de {formatArs(r.bruto)} el
-            costo empresa ronda {formatArs(r.costoEmpresa)} si toma la alícuota alta. Eso no sale de tu neto.{" "}
+            Tu empleador paga aparte entre el{" "}
+            {formatNum((RATES.contribucionPatronalResto + RATES.contribucionObraSocial) * 100)}% y el{" "}
+            {formatNum((RATES.contribucionPatronalAlta + RATES.contribucionObraSocial) * 100)}% de contribuciones, con
+            obra social incluida. Con la más alta, un bruto de {formatArs(r.bruto)} le cuesta {formatArs(r.costoEmpresa)}.
+            Eso no sale de tu neto.{" "}
             <Link to="/freelance" className="text-brass">
               Mirá la tarifa freelance
             </Link>
             .
           </Note>
-          <Reading sections={TOOL_COPY.sueldo.sections} follow={TOOL_COPY.sueldo.follow} />
+          <Reading sections={TOOL_COPY.sueldo.sections} follow={TOOL_COPY.sueldo.follow} sources={TOOL_COPY.sueldo.sources} />
           <div className="mt-8">
             <AdSlot slot={1} />
           </div>

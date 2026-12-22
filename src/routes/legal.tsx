@@ -3,6 +3,8 @@ import { useRatesRevision } from "@/components/rates-live";
 import { Shell } from "@/components/shell";
 import { Kicker } from "@/components/ui";
 import { RATES } from "@/lib/rates";
+import { SOURCES } from "@/lib/sources";
+import { SourceList } from "@/components/source-list";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/legal")({
@@ -53,6 +55,7 @@ function LegalPage() {
             sale de la serie abierta 148.3_INIVELNAL_DICI_M_26 en apis.datos.gob.ar, que publica el mismo índice. El
             dato llega hasta el último mes que el INDEC ya difundió.
           </p>
+          <SourceList sources={Object.values(SOURCES)} />
           <h2 className="pt-4 font-serif text-2xl">Qué se guarda en el navegador</h2>
           <p>
             Los importes que escribís en una calculadora se quedan en tu dispositivo. Si

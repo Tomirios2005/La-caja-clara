@@ -23,7 +23,7 @@ export const FAQ: Faq[] = [
   {
     q: "¿De dónde salen el salario mínimo y el monotributo?",
     a: [
-      "El SMVM se lee de la serie oficial de la Secretaría de Trabajo. Las cuotas y los topes del monotributo se leen del cuadro de ARCA vigente desde el 1 de agosto de 2026, con un cuadro de respaldo si esa página no responde. El IPC sale del INDEC. El detalle de cada fuente está en Aviso y fuentes.",
+      "El SMVM se lee de la serie oficial de la Secretaría de Trabajo. Las cuotas y los topes del monotributo se leen del cuadro vigente de ARCA, con un cuadro de respaldo si esa página no responde. El IPC sale del INDEC. El detalle de cada fuente está en Aviso y fuentes.",
     ],
   },
   {

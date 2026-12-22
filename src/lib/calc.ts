@@ -17,7 +17,7 @@ export function calcSueldo(input: SueldoInput) {
   const descuentos = jubilacion + pami + obraSocial + sindicato;
   const noRem = Math.max(0, input.noRemunerativo);
   const neto = bruto - descuentos + noRem;
-  const costoEmpresa = bruto * (1 + RATES.contribucionPatronalAlta);
+  const costoEmpresa = bruto * (1 + RATES.contribucionPatronalAlta + RATES.contribucionObraSocial);
   return {
     bruto,
     base,

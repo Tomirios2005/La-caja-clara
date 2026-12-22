@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { liveText } from "@/lib/live-text";
 import { RATES } from "@/lib/rates";
+import type { Source } from "@/lib/sources";
+import { SourceList } from "@/components/source-list";
 
 export type ExampleRow = { label: string; value: string };
 
@@ -32,9 +34,11 @@ export type Follow =
 export function Reading({
   sections,
   follow,
+  sources,
 }: {
   sections: ProseSection[];
   follow?: Follow[];
+  sources?: Source[];
 }) {
   return (
     <div className="mt-12 border-t border-line pt-10">
@@ -57,12 +61,12 @@ export function Reading({
             ) : null}
             {section.example ? (
               <div className="mt-4 rounded-lg border border-line bg-surface p-4">
-                <p className="font-serif text-xl">{section.example.title}</p>
+                <p className="font-serif text-xl">{liveText(section.example.title)}</p>
                 <dl className="mt-3 divide-y divide-line">
                   {section.example.rows.map((row) => (
                     <div key={row.label} className="flex items-baseline justify-between gap-4 py-2 text-sm">
                       <dt className="text-muted">{row.label}</dt>
-                      <dd className="tabular-nums">{row.value}</dd>
+                      <dd className="tabular-nums">{liveText(row.value)}</dd>
                     </div>
                   ))}
                 </dl>
@@ -71,6 +75,7 @@ export function Reading({
           </section>
         ))}
       </div>
+      {sources ? <SourceList sources={sources} /> : null}
       {follow && follow.length > 0 ? (
         <nav className="mt-8" aria-label="Seguir leyendo">
           <p className="text-xs uppercase tracking-widest text-muted">Seguir leyendo</p>

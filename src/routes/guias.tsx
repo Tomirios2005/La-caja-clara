@@ -29,9 +29,8 @@ function GuiasPage() {
         <Kicker>Para leer</Kicker>
         <h1 className="mt-2 font-serif text-4xl">Guías</h1>
         <p className="mt-4 leading-relaxed">
-          Cada nota explica una sola cuenta: qué entra, qué queda afuera y un ejemplo con las alícuotas que usa el
-          sitio. Si el número de la calculadora cambia porque se actualizó una fuente oficial, el ejemplo escrito puede
-          quedar un mes atrás. En ese caso manda el resultado de la herramienta, que lee la tabla vigente.
+          Cada guía responde una duda concreta con un ejemplo y enlaza la fuente oficial. Los valores que cambian mes a
+          mes se actualizan solos.
         </p>
         <p className="mt-3 leading-relaxed text-muted">
           No es asesoramiento impositivo ni laboral. Para una duda sobre tu recibo o tu categoría, el documento oficial

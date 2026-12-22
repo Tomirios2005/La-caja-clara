@@ -87,7 +87,7 @@ function FreelancePage() {
           </Note>
           </div>
         <div>
-          <Reading sections={TOOL_COPY.freelance.sections} follow={TOOL_COPY.freelance.follow} />
+          <Reading sections={TOOL_COPY.freelance.sections} follow={TOOL_COPY.freelance.follow} sources={TOOL_COPY.freelance.sources} />
           <div className="mt-8">
             <AdSlot slot={0} />
           </div>
