@@ -42,28 +42,12 @@ export type LicensePlan = {
 
 export const LICENSE_PLANS: LicensePlan[] = [
   {
-    id: "gp-3pc-12m",
-    name: "Hasta 3 PCs, 1 año",
-    price: 100000,
-    maxMachines: 3,
+    id: "gp-10pc-12m",
+    name: "Hasta 10 PCs, 1 año",
+    price: 30000,
+    maxMachines: 10,
     days: 365,
-    plan: "3pc-12m",
-  },
-  {
-    id: "gp-5pc-12m",
-    name: "De 3 a 5 PCs, 1 año",
-    price: 150000,
-    maxMachines: 5,
-    days: 365,
-    plan: "5pc-12m",
-  },
-  {
-    id: "gp-5pc-6m",
-    name: "Hasta 5 PCs, 6 meses",
-    price: 60000,
-    maxMachines: 5,
-    days: 182,
-    plan: "5pc-6m",
+    plan: "10pc-12m",
   },
 ];
 

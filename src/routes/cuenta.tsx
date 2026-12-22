@@ -70,7 +70,7 @@ function CuentaPage() {
               hash="planes"
               className="mt-2 inline-flex min-h-11 items-center text-sm text-brass"
             >
-              Cambiar de plan
+              Volver a Gestión Pro
             </Link>
           </div>
         ) : null}
