@@ -32,7 +32,8 @@ function LegalPage() {
           <p>
             Aportes del trabajador usados en {RATES.vigencia}: 11% jubilación (Ley 24.241), 3% INSSJP y 3% obra social,
             sobre la remuneración y con una base máxima. La base que muestra el sitio ({RATES.baseMax.toLocaleString("es-AR")}{" "}
-            pesos) es una referencia publicada para noviembre de 2026; no sale de una serie automática. El SMVM de{" "}
+            pesos) es la última que cargamos de las resoluciones de ANSES, la de {RATES.baseVigencia}; no sale de una serie
+            automática. El SMVM de{" "}
             {RATES.vigencia} es {RATES.smvm.toLocaleString("es-AR")} pesos ({RATES.horaSmvm.toLocaleString("es-AR")} la
             hora), leído de la serie oficial de la Secretaría de Trabajo.
           </p>
@@ -42,9 +43,8 @@ function LegalPage() {
             obra social o aporte previsional.
           </p>
           <p>
-            Las compras quedan guardadas en este navegador después de que Mercado Pago confirma el pago. Si cambiás de
-            celular o borrás los datos del sitio, hay que verificar de nuevo el número de operación. No guardamos
-            cuentas de usuario.
+            Para usar las calculadoras no hace falta una cuenta. Si entrás con Google, las compras confirmadas quedan en
+            tu cuenta. Si comprás sin entrar, quedan solo en este navegador.
           </p>
           <p>
             El IPC de la calculadora de inflación es el nivel general nacional del INDEC, base diciembre 2016 = 100.
@@ -55,8 +55,8 @@ function LegalPage() {
           </p>
           <h2 className="pt-4 font-serif text-2xl">Qué se guarda en el navegador</h2>
           <p>
-            No hay registro ni cuenta. Los importes que escribís en una calculadora se quedan en tu dispositivo. Una
-            compra confirmada por Mercado Pago se anota en el almacenamiento local de este navegador, con la clave del
+            Los importes que escribís en una calculadora se quedan en tu dispositivo. Si
+            no entraste con Google, una compra confirmada por Mercado Pago se anota en el almacenamiento local de este navegador, con la clave del
             producto, para no volver a cobrarla en ese mismo equipo. Borrar los datos del sitio o abrir otro celular
             deja la compra sin marcar: se vuelve a verificar con el número de operación. El servidor consulta a
             Mercado Pago para saber si el pago está aprobado y si el importe coincide con el precio. No guardamos la

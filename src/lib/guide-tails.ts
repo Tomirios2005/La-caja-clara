@@ -6,13 +6,13 @@ export const GUIDE_TAILS: Record<string, GuideSection> = {
     h: "Qué anotar al lado del recibo",
     paragraphs: [
       "Hacé tres divisiones y no discutas el neto hasta tenerlas. La jubilación del recibo dividida por 0,11 es la base que usó el empleador para ese aporte. Repetí con PAMI dividido 0,03 y con la obra social. Si los tres resultados coinciden y son iguales al bruto, no hubo tope ni exclusiones. Si coinciden entre sí pero son menores que el bruto, o hay no remunerativo o hay tope. Si no coinciden entre sí, hay un redondeo raro o un código que no aporta a los tres por igual, y eso ya no lo explica esta calculadora.",
-      "Anotá también el mes del recibo. El tope de la pantalla es la referencia de noviembre de 2026, $4.861.685, no una serie que se mueva sola como el salario mínimo. Un recibo de otro mes puede usar otro máximo y seguir estando bien liquidado. La guía no reemplaza ese recibo. Sirve para no restar el 17% de un bruto que ya no es la base, que es el error que más plata inventa en los sueldos altos.",
+      "Anotá también el mes del recibo. El tope de la pantalla es la referencia de {{baseMes}}, ${{baseMax}}, no una serie que se mueva sola como el salario mínimo. Un recibo de otro mes puede usar otro máximo y seguir estando bien liquidado. La guía no reemplaza ese recibo. Sirve para no restar el 17% de un bruto que ya no es la base, que es el error que más plata inventa en los sueldos altos.",
     ],
   },
   smvm: {
     h: "El mínimo al lado de un alquiler y de una oferta",
     paragraphs: [
-      "Con el SMVM de referencia de noviembre de 2026, $398.800, el 17% de aportes son cerca de $67.800 y el neto, sin otros descuentos, queda cerca de $331.000. Un alquiler de $200.000 es la mitad del bruto mínimo y cerca del 60% de ese neto. La segunda cifra es la que importa, y ya está por encima de la vieja regla del 30%, que no es una ley. Si la oferta que te hicieron está en el mínimo y el alquiler no, la cuenta del hogar no cierra aunque el empleo sea legal.",
+      "Con el SMVM de referencia de {{mes}}, ${{smvm}}, el 17% de aportes son cerca de ${{smvmAportes}} y el neto, sin otros descuentos, queda cerca de ${{smvmNeto}}. Un alquiler de $200.000 es la mitad del bruto mínimo y cerca del 60% de ese neto. La segunda cifra es la que importa, y ya está por encima de la vieja regla del 30%, que no es una ley. Si la oferta que te hicieron está en el mínimo y el alquiler no, la cuenta del hogar no cierra aunque el empleo sea legal.",
       "Si la oferta está por debajo del mínimo y es jornada completa registrada, el aviso de la calculadora alcanza para preguntar, no para redactar un telegrama. Media jornada, un alta a mitad de mes o un jornal con pocas horas pueden quedar debajo del mensual sin que el aviso tenga razón. El convenio puede estar muy por encima del mínimo: en ese caso el SMVM no es «lo que corresponde», es el suelo nacional. El básico de tu categoría, si existe, manda más arriba.",
     ],
   },
@@ -21,13 +21,6 @@ export const GUIDE_TAILS: Record<string, GuideSection> = {
     paragraphs: [
       "Si las dos ofertas están claramente debajo de cualquier retención, el 17% alcanza para compararlas y esta laguna no cambia el orden. Si una o las dos son altas, el orden puede darse vuelta cuando aparezca la retención, y la calculadora no te va a avisar con un número. Pedí el neto estimado por escrito. Si no te lo dan, no completes el hueco con un 10% de memoria: anotá que la comparación está incompleta.",
       "En tu propio recibo el camino es el de siempre. Hacé coincidir jubilación, PAMI y obra social con la calculadora. Lo que sobre de diferencia, buscalo en el renglón de Ganancias, en el sindicato, en un préstamo o en un embargo. El SAC de junio y de diciembre puede repetir esa retención. Ninguno de esos renglones se esconde metiendo un no remunerativo hasta que el neto coincida. Coincidir a la fuerza es perder el renglón que querías entender.",
-    ],
-  },
-  vacaciones: {
-    h: "Antigüedad, días corridos y el mes del recibo",
-    paragraphs: [
-      "La escala vuelve a escribirse porque es lo único estable que esta guía puede afirmar sin inventar un plus: hasta 5 años, 14 días corridos; más de 5 y hasta 10, 21; más de 10 y hasta 20, 28; más de 20, 35. Son corridos, no hábiles. Hace falta haber trabajado, como mínimo, la mitad de los días hábiles del año; si no, un día cada veinte trabajados. Un convenio puede mejorarlos. La plata se paga antes de salir de vacaciones y no es un porcentaje único en todo el país.",
-      "Si ese pago cae en el semestre, puede ser la mejor remuneración y empujar el aguinaldo. Mirá el recibo de ese mes antes de cargar el básico en la calculadora de SAC. Quien factura no cobra estos días. Para no regalarlos en la tarifa, hay que subir el neto deseado o bajar las horas facturables del año. Esta nota no liquida vacaciones no gozadas ni licencias. Esos conflictos no caben en un formulario.",
     ],
   },
   recategorizacion: {
@@ -41,14 +34,14 @@ export const GUIDE_TAILS: Record<string, GuideSection> = {
     h: "Del papel otra vez a la calculadora",
     paragraphs: [
       "El caso base queda en cuatro números que se pueden tipear: bruto 1.200.000, jubilación 132.000, PAMI 36.000, obra social 36.000, neto 996.000. Si agregás un no remunerativo de 80.000 que de verdad no aporta, los aportes no se mueven y el neto pasa a 1.076.000. Si ese plus sí aporta y lo metés en el bruto, el bruto es 1.280.000, los aportes 217.600 y el neto 1.062.400. La diferencia entre las dos maneras de cargarlo es el 17% de 80.000, o sea 13.600. Ese es el precio de adivinar el código.",
-      "Con sindicato al 2% sobre 1.200.000 se van 24.000 más y el neto del caso base baja a 972.000. El porcentaje es un ejemplo, no la ley. Por encima del tope de referencia, 4.861.685, un bruto de 6.000.000 aporta cerca de 826.486 y no el 17% de seis millones. Cuando el recibo no cierre, no ajustes el no remunerativo hasta que coincida: buscá el renglón que falta. Ganancias, préstamo y embargo no están en esta liquidación y no van a aparecer por más que repitas la cuenta. Si el bruto del recibo ya incluye las horas extra del mes, no las vuelvas a sumar: el caso base de $1.200.000 es un básico solo, sin ese pico.",
+      "Con sindicato al 2% sobre 1.200.000 se van 24.000 más y el neto del caso base baja a 972.000. El porcentaje es un ejemplo, no la ley. Por encima del tope de referencia, {{baseMax}}, un bruto de 6.000.000 aporta cerca de {{aporteTope}} y no el 17% de seis millones. Cuando el recibo no cierre, no ajustes el no remunerativo hasta que coincida: buscá el renglón que falta. Ganancias, préstamo y embargo no están en esta liquidación y no van a aparecer por más que repitas la cuenta. Si el bruto del recibo ya incluye las horas extra del mes, no las vuelvas a sumar: el caso base de $1.200.000 es un básico solo, sin ese pico.",
     ],
   },
   "horas-extra": {
     h: "Un ejemplo cerrado y lo que no cierra",
     paragraphs: [
       "Si el recibo dice que la hora común vale $4.000, una hora con recargo del 50% vale $6.000 y una con recargo del 100% vale $8.000. Diez horas al 50% son $60.000 de bruto, no de bolsillo. Si esas horas son remunerativas y el mes no superó el tope, el 17% se lleva $10.200 y quedan $49.800 antes de Ganancias. Sumá esos $60.000 al bruto del mes y pasá el total por la calculadora de sueldo: los tres aportes tienen que parecerse a los del recibo. Si no se parecen, el sospechoso es el tope o un código que no aporta, no el recargo.",
-      "No uses la hora del SMVM, $1.994 en la referencia de noviembre de 2026, salvo que tu sueldo sea ese mínimo y la jornada sea la de esa hora. No dividas el mensual por 200 porque cierra redondo. El divisor es el de tu convenio o el que ya usó el empleador en un recibo anterior. El 50% y el 100% son pisos de la ley de contrato de trabajo sobre la hora común, no un aumento del sueldo mensual, y un convenio puede pagar más. La calculadora no tiene casillero de horas porque le falta ese valor hora. Si ya están liquidadas, están dentro del bruto.",
+      "No uses la hora del SMVM, ${{horaSmvm}} en la referencia de {{mes}}, salvo que tu sueldo sea ese mínimo y la jornada sea la de esa hora. No dividas el mensual por 200 porque cierra redondo. El divisor es el de tu convenio o el que ya usó el empleador en un recibo anterior. El 50% y el 100% son pisos de la ley de contrato de trabajo sobre la hora común, no un aumento del sueldo mensual, y un convenio puede pagar más. La calculadora no tiene casillero de horas porque le falta ese valor hora. Si ya están liquidadas, están dentro del bruto.",
     ],
   },
   "costo-empresa": {

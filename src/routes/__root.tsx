@@ -1,10 +1,15 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { ADSENSE_CLIENT, ADSENSE_SCRIPT_SRC } from "@/lib/adsense";
+import { applyOfficial } from "@/components/rates-live";
+import { fallbackRates, tasasOficiales } from "@/lib/official-rates";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
+  // Los valores del mes viajan en el HTML inicial, no solo después de hidratar.
+  loader: () => tasasOficiales().catch(() => fallbackRates()),
+  staleTime: Infinity,
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -60,7 +65,12 @@ gtag('js', new Date());`,
       },
     ],
   }),
-  component: () => (
+  component: RootDocument,
+});
+
+function RootDocument() {
+  applyOfficial(Route.useLoaderData());
+  return (
     <html lang="es" suppressHydrationWarning>
       <head>
         <HeadContent />
@@ -73,5 +83,5 @@ gtag('js', new Date());`,
         <Scripts />
       </body>
     </html>
-  ),
-});
+  );
+}

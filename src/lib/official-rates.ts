@@ -1,10 +1,14 @@
 import { createServerFn } from "@tanstack/react-start";
-import { MONOTRIBUTO, RATES, type MonoCat } from "@/lib/rates";
+import { baseMaxDe, MONOTRIBUTO, RATES, type MonoCat } from "@/lib/rates";
 
 const SMVM_URL = "https://apis.datos.gob.ar/series/api/series/";
 const ARCA_URL = "https://www.arca.gob.ar/monotributo/categorias.asp";
 const CACHE_KEY = "official-rates";
 const MAX_AGE_MS = 6 * 24 * 60 * 60 * 1000;
+/** Espera entre reintentos cuando lo guardado quedó viejo y la fuente no responde. */
+const RETRY_MS = 10 * 60 * 1000;
+const TIMEOUT_MS = 4000;
+let lastAttempt = 0;
 
 const MONTHS = [
   "enero",
@@ -28,6 +32,8 @@ export type OfficialRates = {
   horaSmvm: number;
   smvmDate: string;
   smvmSource: string;
+  baseMax: number;
+  baseVigencia: string;
   monoVigencia: string;
   monoSource: string;
   monotributo: MonoCat[];
@@ -90,7 +96,7 @@ async function fetchSmvm(): Promise<Pick<OfficialRates, "smvm" | "horaSmvm" | "s
     format: "json",
     metadata: "none",
   });
-  const res = await fetch(`${SMVM_URL}?${params}`);
+  const res = await fetch(`${SMVM_URL}?${params}`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!res.ok) return null;
   const json = (await res.json()) as { data?: [string, number, number][] };
   const row = json.data?.[0];
@@ -101,7 +107,7 @@ async function fetchSmvm(): Promise<Pick<OfficialRates, "smvm" | "horaSmvm" | "s
 }
 
 async function fetchMono() {
-  const res = await fetch(ARCA_URL, { headers: { Accept: "text/html" } });
+  const res = await fetch(ARCA_URL, { headers: { Accept: "text/html" }, signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!res.ok) return null;
   const html = await res.text();
   const parsed = parseMonotributoHtml(html);
@@ -117,6 +123,8 @@ export function fallbackRates(): OfficialRates {
     horaSmvm: RATES.horaSmvm,
     smvmDate: "",
     smvmSource: "Valor de respaldo guardado en el sitio.",
+    baseMax: RATES.baseMax,
+    baseVigencia: RATES.baseVigencia,
     monoVigencia: RATES.monoVigencia,
     monoSource: "Cuadro de respaldo guardado en el sitio.",
     monotributo: MONOTRIBUTO.map((row) => ({ ...row })),
@@ -132,6 +140,8 @@ export async function refreshOfficialRates(): Promise<OfficialRates | null> {
   const base = previous ?? fallbackRates();
   if (!smvm && !mono) return previous;
   const next: OfficialRates = {
+    baseMax: base.baseMax,
+    baseVigencia: base.baseVigencia,
     fetchedAt: new Date().toISOString(),
     vigencia: smvm?.vigencia ?? base.vigencia,
     smvm: smvm?.smvm ?? base.smvm,
@@ -159,10 +169,22 @@ async function readCached(): Promise<OfficialRates | null> {
   return raw;
 }
 
+/** La base sale de la tabla del sitio, según el mes de hoy, y no de lo guardado en KV. */
+function withBase(rates: OfficialRates): OfficialRates {
+  const base = baseMaxDe(monthKey());
+  return { ...rates, baseMax: base.value, baseVigencia: labelOf(base.month) };
+}
+
 export const tasasOficiales = createServerFn({ method: "GET" }).handler(async () => {
-  const cached = await readCached();
-  const freshEnough = cached?.fetchedAt && Date.now() - Date.parse(cached.fetchedAt) < MAX_AGE_MS;
-  if (cached && freshEnough) return cached;
+  const cached = await readCached().catch(() => null);
+  // Un valor de otro mes está vencido aunque se haya leído hace pocos días.
+  const freshEnough =
+    cached?.fetchedAt &&
+    Date.now() - Date.parse(cached.fetchedAt) < MAX_AGE_MS &&
+    cached.smvmDate?.slice(0, 7) === monthKey();
+  if (cached && freshEnough) return withBase(cached);
+  if (Date.now() - lastAttempt < RETRY_MS) return withBase(cached ?? fallbackRates());
+  lastAttempt = Date.now();
   const refreshed = await refreshOfficialRates().catch(() => null);
-  return refreshed ?? cached ?? fallbackRates();
+  return withBase(refreshed ?? cached ?? fallbackRates());
 });

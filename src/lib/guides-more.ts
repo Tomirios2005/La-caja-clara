@@ -7,7 +7,7 @@ export const EXTRA_GUIDE_SECTIONS: Record<string, GuideSection[]> = {
       paragraphs: [
         "En el recibo, la base no siempre tiene un renglón que diga «base imponible». A veces hay que reconstruirla: bruto remunerativo menos lo que el empleador marcó como no remunerativo, y después el tope si el número sigue siendo más alto que el máximo del mes. Si la jubilación del recibo dividida por 0,11 da un número menor que el bruto, ese resultado es la base que usaron. Si da el bruto, no había tope ni exclusiones, o el redondeo es de unos pesos.",
         "Ejemplo debajo del tope. Bruto remunerativo $1.200.000. 11% son $132.000, 3% son $36.000 y el otro 3% son otros $36.000. Si el recibo muestra exactamente esos tres importes, la base fue el bruto entero. Si la jubilación es menor, o el bruto incluye un plus que no aportó, no insistas en que el sitio «falló»: estás comparando dos bases distintas.",
-        "Ejemplo por encima del tope de referencia de noviembre de 2026, $4.861.685. El 17% de ese tope es cerca de $826.486. Un bruto de $6.000.000 no aporta el 17% de seis millones (eso sería $1.020.000). Aporta alrededor de $826.486 y el neto estimado, sin otros descuentos, queda cerca de $5.173.500. Ganancias puede comerse después precisamente la parte que los aportes ya no tocaron. Por eso un sueldo alto «con pocos aportes» no es un sueldo alto en mano.",
+        "Ejemplo por encima del tope de referencia de {{baseMes}}, ${{baseMax}}. El 17% de ese tope es cerca de ${{aporteTope}}. Un bruto de $6.000.000 no aporta el 17% de seis millones (eso sería $1.020.000). Aporta alrededor de ${{aporteTope}} y el neto estimado, sin otros descuentos, queda cerca de ${{netoAlto}}. Ganancias puede comerse después precisamente la parte que los aportes ya no tocaron. Por eso un sueldo alto «con pocos aportes» no es un sueldo alto en mano.",
         "El tope que muestra Caja Clara es una referencia publicada para ese mes, no una serie automática como el salario mínimo. Si tu recibo de un mes posterior usa otro máximo, manda el recibo. La calculadora avisa cuando aplica el tope al bruto que cargaste. No avisa si el tope de tu empleador es distinto del de la pantalla: esa comparación la tenés que hacer vos, dividiendo la jubilación del recibo por 0,11.",
       ],
     },
@@ -16,8 +16,8 @@ export const EXTRA_GUIDE_SECTIONS: Record<string, GuideSection[]> = {
     {
       h: "El mínimo en la calculadora y en la vida",
       paragraphs: [
-        "La calculadora de sueldo compara el bruto que escribís contra el SMVM mensual de la serie oficial. Si está debajo, muestra un aviso. No bloquea la cuenta: igual calcula el 17% y el neto. El aviso es para que no normalices un número de jornada completa por debajo del piso sin mirarlo. En la referencia de noviembre de 2026 el mensual es $398.800 y la hora $1.994. Si la pantalla muestra otro, la serie ya publicó uno nuevo y ese es el que hay que usar.",
-        "El neto del mínimo no es el mínimo. Con el 17% de aportes y sin otros descuentos, $398.800 dejan cerca de $331.000 en mano. Un alquiler comparado contra $398.800 está comparado contra el bruto. Comparado contra $331.000, el mismo alquiler pesa más. Esa es la misma trampa de siempre, ahora con el piso legal en lugar de una oferta.",
+        "La calculadora de sueldo compara el bruto que escribís contra el SMVM mensual de la serie oficial. Si está debajo, muestra un aviso. No bloquea la cuenta: igual calcula el 17% y el neto. El aviso es para que no normalices un número de jornada completa por debajo del piso sin mirarlo. En la referencia de {{mes}} el mensual es ${{smvm}} y la hora ${{horaSmvm}}. Si la pantalla muestra otro, la serie ya publicó uno nuevo y ese es el que hay que usar.",
+        "El neto del mínimo no es el mínimo. Con el 17% de aportes y sin otros descuentos, ${{smvm}} dejan cerca de ${{smvmNeto}} en mano. Un alquiler comparado contra ${{smvm}} está comparado contra el bruto. Comparado contra ${{smvmNeto}}, el mismo alquiler pesa más. Esa es la misma trampa de siempre, ahora con el piso legal en lugar de una oferta.",
         "Jornada parcial: el piso suele mirarse en proporción a las horas, no como si media jornada debiera cobrar el mensual completo. Un mes de alta el día 20 tampoco tiene que mostrar el mensual entero. La alerta del sitio no resuelve esos casos. Si el empleo es de tiempo completo, registrado, y el básico de convenio más el mínimo nacional dejan el bruto por debajo sin una razón de jornada, ahí sí el aviso importa, y el lugar para discutirlo es el recibo y el convenio, no una captura de la calculadora.",
         "Los convenios colectivos pueden fijar básicos por categoría muy por encima del SMVM. El sitio no los carga: son cientos de escalas y se actualizan por su cuenta. Decir que «el mínimo es lo que corresponde» cuando tu gremio tiene un básico más alto es usar el piso nacional para bajar una escala. El SMVM es el suelo general, no el techo ni el sueldo de tu categoría.",
       ],
@@ -31,17 +31,6 @@ export const EXTRA_GUIDE_SECTIONS: Record<string, GuideSection[]> = {
         "Esas deducciones no se adivinan. Se informan en el servicio que usa el empleador —durante años, el SIRADIG— para que la retención mensual se acerque a lo que va a dar la liquidación anual. Si no declaraste un hijo, el empleador retiene como si no existiera. El sitio no pide CUIL, no se conecta a ese servicio y no guarda una ficha tuya. Por eso no hay un botón de «restar Ganancias».",
         "La escala es progresiva: cada tramo de ganancia neta paga un porcentaje distinto, y solo ese tramo. No es «el 35% de todo el sueldo» porque entraste en el último tramo que escuchaste en la radio. Dos brutos iguales pueden retener distinto. Un mismo bruto puede retener distinto en enero que en noviembre si se cargaron deducciones a mitad de año o si la escala se actualizó.",
         "En el recibo, la retención es un renglón aparte de jubilación, PAMI y obra social. Si el neto de Caja Clara y el depósito no coinciden, buscá ese renglón antes de corregir el 17%. El aguinaldo también puede tenerlo. Para una oferta alta, pedí el neto estimado además del bruto. Para tu propio recibo, el documento manda. Un contador o la liquidación del empleador cierran lo que esta página deja abierto a propósito.",
-      ],
-    },
-  ],
-  vacaciones: [
-    {
-      h: "Qué no hace esta guía con la plata",
-      paragraphs: [
-        "Los días del artículo 150 son el mínimo legal en días corridos para quien cumplió el requisito de trabajo del año. Un convenio puede dar más. La paga es la remuneración de ese período, abonada antes de que empiecen las vacaciones. Algunos convenios agregan un extra con otro nombre. No hay en esta guía un «plus vacacional del 10%» porque ese porcentaje no es universal: si tu recibo lo trae, es de tu convenio, no de una fórmula del sitio.",
-        "Por eso Caja Clara no convierte los 14, 21, 28 o 35 días en pesos. Hacer «sueldo dividido 30 por 14» ignora cómo tu empleador mensualiza, qué códigos integran y si el mes de vacaciones tiene otros plus. El resultado queda lindo y no coincide con el recibo. Si querés estimar el impacto en el semestre del aguinaldo, mirá el recibo del mes en que te las pagaron y usá ese bruto si fue el más alto.",
-        "Quien factura no tiene estos días pagos por un empleador. Si comparás un sueldo con una tarifa, esas semanas tienen que estar adentro del neto que querés o tenés que aceptar que no entra plata. La calculadora de tarifa no las reserva sola. Bajar las horas facturables del año, o subir el neto deseado, son las dos maneras de no regalarlas. La escala de días sirve para no dejar el número en cero, no para multiplicar por un porcentaje inventado.",
-        "Tampoco calculamos vacaciones no gozadas al egreso ni la licencia por enfermedad. Tienen reglas propias, plazos y cómputo de antigüedad que un formulario corto iba a simplificar de más. Si el conflicto es ese, el recibo, el convenio y quien te asesore están por encima de esta nota.",
       ],
     },
   ],
@@ -93,7 +82,7 @@ export const NEW_GUIDES: Guide[] = [
       {
         h: "El caso base",
         paragraphs: [
-          "Esta nota sigue un solo número, el mismo con el que abre la calculadora de sueldo, para que puedas repetirlo en un papel. Bruto remunerativo: $1.200.000. No hay no remunerativo. No hay cuota sindical. No estamos calculando Ganancias. El bruto está debajo de la base imponible máxima de referencia de noviembre de 2026, así que la base y el bruto coinciden.",
+          "Esta nota sigue un solo número, el mismo con el que abre la calculadora de sueldo, para que puedas repetirlo en un papel. Bruto remunerativo: $1.200.000. No hay no remunerativo. No hay cuota sindical. No estamos calculando Ganancias. El bruto está debajo de la base imponible máxima de referencia de {{baseMes}}, así que la base y el bruto coinciden.",
           "Jubilación, 11%: 1.200.000 × 0,11 = 132.000. PAMI, 3%: 36.000. Obra social, 3%: 36.000. Suma de aportes del trabajador: 204.000. Neto estimado: 1.200.000 − 204.000 = 996.000. Son 17 puntos justos. Si tu recibo, con el mismo bruto y sin otros descuentos, no da estos tres renglones, la base que usó el empleador no es la que estás mirando.",
         ],
       },
@@ -114,7 +103,7 @@ export const NEW_GUIDES: Guide[] = [
       {
         h: "Por encima del tope, el mismo método",
         paragraphs: [
-          "Con un bruto de $6.000.000 y el tope de referencia de $4.861.685, los aportes dejan de ser el 17% del bruto. Son el 17% del tope: cerca de $826.486. El neto estimado, sin otros descuentos, queda cerca de $5.173.500. Si alguien resta 1.020.000 (el 17% de seis millones), está descontando de más unos 193.500 pesos. El sitio avisa cuando aplica el tope. El aviso no reemplaza el tope que figure en tu propio recibo si el mes ya cambió la base.",
+          "Con un bruto de $6.000.000 y el tope de referencia de ${{baseMax}}, los aportes dejan de ser el 17% del bruto. Son el 17% del tope: cerca de ${{aporteTope}}. El neto estimado, sin otros descuentos, queda cerca de ${{netoAlto}}. Si alguien resta 1.020.000 (el 17% de seis millones), está descontando de más unos {{demasTope}} pesos. El sitio avisa cuando aplica el tope. El aviso no reemplaza el tope que figure en tu propio recibo si el mes ya cambió la base.",
           "Nada de esto es una liquidación para firmar. Es el camino para leer la que te dieron. El orden, otra vez: bruto, tres aportes, recién después el resto. La guía del recibo recorre los nombres de cada descuento. La de la base imponible explica el tope con más detalle. La de Ganancias explica por qué el último renglón no tiene un porcentaje único.",
         ],
       },
@@ -122,6 +111,13 @@ export const NEW_GUIDES: Guide[] = [
   },
   {
     slug: "horas-extra",
+    updated: "2026-12-22",
+    sources: [
+      {
+        label: "Ley de Contrato de Trabajo 20.744, artículos 197 bis y 201 (argentina.gob.ar)",
+        href: "https://www.argentina.gob.ar/normativa/nacional/ley-20744-25552/actualizacion",
+      },
+    ],
     title: "Cómo entran las horas extra al bruto, y por qué no las calculamos",
     dek: "El recargo existe en la ley. El valor de cada hora sale de tu recibo y de tu convenio, no de un porcentaje suelto.",
     minutes: 9,
@@ -133,7 +129,7 @@ export const NEW_GUIDES: Guide[] = [
       {
         h: "Primero el valor de la hora común",
         paragraphs: [
-          "Una hora extra no se calcula sobre el neto. Se calcula sobre el valor de la hora normal, y después se le aplica el recargo. El sitio muestra, al lado del salario mínimo, una hora de ese mínimo: en la referencia de noviembre de 2026, $1.994. Esa hora es del SMVM, no la tuya. Tu hora sale de tu sueldo y de la jornada que diga el contrato o el convenio. Dividir el bruto mensual por 160, por 180 o por 200 cambia el resultado, y el divisor correcto no es el que te quede redondo.",
+          "Una hora extra no se calcula sobre el neto. Se calcula sobre el valor de la hora normal, y después se le aplica el recargo. El sitio muestra, al lado del salario mínimo, una hora de ese mínimo: en la referencia de {{mes}}, ${{horaSmvm}}. Esa hora es del SMVM, no la tuya. Tu hora sale de tu sueldo y de la jornada que diga el contrato o el convenio. Dividir el bruto mensual por 160, por 180 o por 200 cambia el resultado, y el divisor correcto no es el que te quede redondo.",
           "Por eso la calculadora de sueldo no tiene un casillero de horas extra. Si ya te las liquidaron, están dentro del bruto de ese mes, o en un código al lado. Cargá el bruto ya sumado. Si todavía no te las liquidaron y querés estimarlas, necesitás el valor hora que usa tu empleador, no el del salario mínimo, salvo que tu sueldo sea exactamente el mínimo y la jornada sea la de esa hora.",
         ],
       },
@@ -142,6 +138,13 @@ export const NEW_GUIDES: Guide[] = [
         paragraphs: [
           "La ley de contrato de trabajo pone un recargo mínimo: 50% sobre la hora común en los días hábiles, y 100% en el sábado después de las 13, el domingo y los feriados. Es un piso. Un convenio puede pagar más. No puede, para quien está alcanzado por esa ley, pagar la hora extra como si fuera una hora común. Caja Clara no aplica estos porcentajes en la calculadora porque le falta el valor hora de tu recibo y la cantidad de horas de cada tipo.",
           "Un ejemplo solo para ver la forma, no para copiar el divisor. Si la hora común de tu recibo fuera $4.000, una hora al 50% vale $6.000 y una hora al 100% vale $8.000. Diez horas al 50% son $60.000 de bruto adicional, no de neto. Esos $60.000 entran a la base de aportes si el concepto es remunerativo, que es lo habitual, y después se les aplica el 17% mientras no superes el tope. El neto de esas horas no es $60.000. Es $60.000 menos los aportes, y menos Ganancias si el recibo ya retiene.",
+        ],
+      },
+      {
+        h: "Banco de horas: qué cambió en 2026",
+        paragraphs: [
+          "La Ley 27.802, publicada el 6 de marzo de 2026, no tocó el recargo del 50% y del 100%, que sigue en el artículo 201. Lo que cambió es el artículo 197 bis: ahora empleador y trabajador pueden acordar que las horas extra se compensen de otra forma, por ejemplo con un banco de horas o con francos.",
+          "Ese acuerdo es voluntario y va por escrito. Tiene que decir que las horas extra son voluntarias, qué límites tienen y cómo funciona el sistema, y llevar un registro que las dos partes puedan controlar. También lo puede pactar la representación sindical en la empresa, y siempre respetando los descansos mínimos. Si firmaste uno, puede que esas horas no aparezcan como plata en el recibo: buscá el saldo en el registro.",
         ],
       },
       {

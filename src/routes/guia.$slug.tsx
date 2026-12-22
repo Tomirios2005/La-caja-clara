@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { AdSlot } from "@/components/ad-slot";
 import { Shell } from "@/components/shell";
 import { AUTHOR, formatDate } from "@/lib/author";
+import { liveText } from "@/lib/live-text";
 import { getGuide, guideCalculator } from "@/lib/guides";
 import { pageHead } from "@/lib/seo";
 
@@ -76,7 +77,7 @@ function GuiaPage() {
             <h2 className="font-serif text-2xl">{section.h}</h2>
             {section.paragraphs.map((para) => (
               <p key={para.slice(0, 40)} className="mt-3 leading-relaxed">
-                {para}
+                {liveText(para)}
               </p>
             ))}
             {section.items ? (
@@ -88,6 +89,20 @@ function GuiaPage() {
             ) : null}
           </section>
         ))}
+        {guide.sources ? (
+          <section className="mt-8">
+            <h2 className="font-serif text-2xl">Fuentes</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
+              {guide.sources.map((source) => (
+                <li key={source.href}>
+                  <a href={source.href} className="text-brass" target="_blank" rel="noopener">
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
         <nav className="mt-10 border-t border-line pt-6" aria-label="Relacionado">
           <p className="text-xs uppercase tracking-widest text-muted">Seguir</p>
           <ul className="mt-3 space-y-2">

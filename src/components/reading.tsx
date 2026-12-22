@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { liveText } from "@/lib/live-text";
 import { RATES } from "@/lib/rates";
 
 export type ExampleRow = { label: string; value: string };
@@ -44,7 +45,7 @@ export function Reading({
             <h2 className="font-serif text-2xl leading-snug">{section.h}</h2>
             {section.paragraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 48)} className="mt-3 leading-relaxed">
-                {paragraph}
+                {liveText(paragraph)}
               </p>
             ))}
             {section.items ? (

@@ -23,8 +23,8 @@ export const TOOL_COPY: Record<string, { sections: ProseSection[]; follow: Follo
       {
         h: "El tope de la base imponible",
         paragraphs: [
-          "Los tres aportes no se calculan sobre un bruto infinito. Hay una base imponible máxima. En la referencia de noviembre de 2026 que muestra el sitio, ese tope es $4.861.685. Si cobrás más, jubilación, PAMI y obra social se calculan sobre el tope, no sobre todo el sueldo. El resto llega sin ese 17%.",
-          "La base no sale de una serie automática, a diferencia del salario mínimo. Es una referencia publicada para el mes. Si tu recibo usa otro tope, manda el recibo. Un bruto de $6.000.000, con este tope, aporta alrededor de $826.486 y deja cerca de $5.173.500 en mano, antes de Ganancias y de cualquier otro descuento.",
+          "Los tres aportes no se calculan sobre un bruto infinito. Hay una base imponible máxima. En la referencia de {{baseMes}} que muestra el sitio, ese tope es ${{baseMax}}. Si cobrás más, jubilación, PAMI y obra social se calculan sobre el tope, no sobre todo el sueldo. El resto llega sin ese 17%.",
+          "La base no sale de una serie automática, a diferencia del salario mínimo. Es una referencia publicada para el mes. Si tu recibo usa otro tope, manda el recibo. Un bruto de $6.000.000, con este tope, aporta alrededor de ${{aporteTope}} y deja cerca de ${{netoAlto}} en mano, antes de Ganancias y de cualquier otro descuento.",
         ],
       },
       {

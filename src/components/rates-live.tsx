@@ -8,6 +8,8 @@ export function applyOfficial(data: OfficialRates) {
   RATES.vigencia = data.vigencia;
   RATES.smvm = data.smvm;
   RATES.horaSmvm = data.horaSmvm;
+  RATES.baseMax = data.baseMax;
+  RATES.baseVigencia = data.baseVigencia;
   RATES.monoVigencia = data.monoVigencia;
   MONOTRIBUTO.splice(0, MONOTRIBUTO.length, ...data.monotributo.map((row) => ({ ...row })));
 }

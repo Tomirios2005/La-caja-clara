@@ -6,7 +6,7 @@ export const TOOL_EXTRA: Record<string, ProseSection[]> = {
     {
       h: "Una liquidación de punta a punta",
       paragraphs: [
-        "Tomá un bruto de $1.200.000, que es el valor con el que abre la calculadora. La base coincide con el bruto porque está debajo del tope de noviembre de 2026 ($4.861.685). Jubilación: 1.200.000 × 0,11 = 132.000. PAMI: 1.200.000 × 0,03 = 36.000. Obra social: otros 36.000. Los tres descuentos suman 204.000. El neto, sin sindicato y sin nada más, es 996.000. Si el recibo deposita otra cifra, la diferencia no es un error de redondeo: es un concepto que esta cuenta no mira.",
+        "Tomá un bruto de $1.200.000, que es el valor con el que abre la calculadora. La base coincide con el bruto porque está debajo del tope de {{baseMes}} (${{baseMax}}). Jubilación: 1.200.000 × 0,11 = 132.000. PAMI: 1.200.000 × 0,03 = 36.000. Obra social: otros 36.000. Los tres descuentos suman 204.000. El neto, sin sindicato y sin nada más, es 996.000. Si el recibo deposita otra cifra, la diferencia no es un error de redondeo: es un concepto que esta cuenta no mira.",
         "Ahora sumá un no remunerativo de $80.000, de esos que en el recibo no tienen aporte al lado. No entra en la base, así que los 204.000 de aportes no se mueven. El neto pasa a 1.076.000. Si ese plus en realidad aporta, el recibo va a mostrar más descuento y esta estimación va a quedar alta. Por eso el casillero arranca en cero.",
         "Con cuota sindical al 2% el descuento extra es 24.000, calculado sobre el bruto y no sobre el neto. El neto baja a 972.000 si no hay no remunerativo. El porcentaje no es nacional: es el de tu gremio, el que figura en el recibo. Poner 2% porque «es lo usual» cuando tu convenio dice otra cosa, o cuando no estás afiliado, ensucia la comparación entre dos ofertas.",
       ],
@@ -23,7 +23,7 @@ export const TOOL_EXTRA: Record<string, ProseSection[]> = {
       h: "Cómo usar el resultado sin pelearte con el recibo",
       paragraphs: [
         "El orden útil es: cargá el bruto, mirá los tres aportes por separado y buscalos en el recibo con el mismo importe o uno muy cercano. Si jubilación, PAMI y obra social coinciden y el neto no, el resto está en otro renglón. Anotalo. Recién ahí tiene sentido hablar de Ganancias, préstamo, embargo o un código del convenio.",
-        "No uses el neto de esta página para una demanda, una presentación ante ARCA ni una liquidación final. Es una estimación para leer una oferta y entender el esquema del régimen general. El recibo de tu empleador, y si hace falta un contador o el sindicato, mandan cuando no coinciden. Si encontrás un tope o una alícuota desactualizados, el correo del sitio está en Contacto: la base imponible de esta pantalla es una referencia de noviembre de 2026, no una serie que se refresque sola.",
+        "No uses el neto de esta página para una demanda, una presentación ante ARCA ni una liquidación final. Es una estimación para leer una oferta y entender el esquema del régimen general. El recibo de tu empleador, y si hace falta un contador o el sindicato, mandan cuando no coinciden. Si encontrás un tope o una alícuota desactualizados, el correo del sitio está en Contacto: la base imponible de esta pantalla es una referencia de {{baseMes}}, no una serie que se refresque sola.",
       ],
     },
   ],
@@ -39,7 +39,7 @@ export const TOOL_EXTRA: Record<string, ProseSection[]> = {
     {
       h: "Qué hace el 17% sobre el aguinaldo",
       paragraphs: [
-        "El SAC no se deposita «limpio». Lleva los mismos aportes del trabajador que un sueldo mensual: 11% de jubilación, 3% de PAMI y 3% de obra social, dentro de la base imponible máxima. Si el mejor bruto del semestre ya estaba por encima del tope, el aguinaldo bruto también puede tocar ese tope. La calculadora reutiliza la misma función del sueldo, así que el tope de la referencia de noviembre de 2026 se aplica si el SAC bruto lo supera. No inventa una alícuota distinta para junio o diciembre.",
+        "El SAC no se deposita «limpio». Lleva los mismos aportes del trabajador que un sueldo mensual: 11% de jubilación, 3% de PAMI y 3% de obra social, dentro de la base imponible máxima. Si el mejor bruto del semestre ya estaba por encima del tope, el aguinaldo bruto también puede tocar ese tope. La calculadora reutiliza la misma función del sueldo, así que el tope de la referencia de {{baseMes}} se aplica si el SAC bruto lo supera. No inventa una alícuota distinta para junio o diciembre.",
         "No descuenta cuota sindical ni Impuesto a las Ganancias. Las dos cosas aparecen en recibos reales de SAC. Si el semestre ya venía con retención de cuarta categoría, contar 498.000 como plata disponible es contar de más. La guía de Ganancias explica por qué no hay un porcentaje fijo para restar. La de vacaciones explica por qué la paga de vacaciones puede ser, ella misma, la mejor remuneración del semestre.",
         "Sirve para tres decisiones chicas: separar el alquiler del mes en que cobra el SAC, no prometer un gasto antes de ver los aportes, y no confundir medio sueldo con medio depósito. No sirve para discutir una liquidación final ni un SAC proporcional por despido, que tiene reglas propias y fechas de días. Para eso está el recibo o el convenio, no esta página.",
       ],
@@ -49,7 +49,7 @@ export const TOOL_EXTRA: Record<string, ProseSection[]> = {
     {
       h: "Un caso con el neto de la otra calculadora",
       paragraphs: [
-        "Un bruto de $1.200.000 deja cerca de $996.000 en mano con el 17% y sin otros descuentos. Ese es el neto con el que abre esta página. Un alquiler de $450.000 con un aumento del 10% pasa a $495.000. Esos 495.000 son el 49,7% de 996.000. El mismo alquiler, si lo hubieras comparado con el bruto, daría 41,3% antes del aumento y 37,5% el actual: el porcentaje miente para abajo porque ignora los aportes que ya se fueron.",
+        "Un bruto de $1.200.000 deja cerca de $996.000 en mano con el 17% y sin otros descuentos. Ese es el neto con el que abre esta página. Un alquiler de $450.000 con un aumento del 10% pasa a $495.000. Esos 495.000 son el 49,7% de 996.000. El mismo alquiler, si lo hubieras comparado con el bruto, daría 37,5% antes del aumento y 41,3% después: el porcentaje miente para abajo porque ignora los aportes que ya se fueron.",
         "Un 30% de ese neto serían $298.800. La distancia entre 298.800 y 495.000 es el dato incómodo, no una orden de mudarte. El 30% no está en la ley de alquileres. Es una regla vieja de presupuesto familiar para ver si queda resto para comida, transporte y salud. En algunas ciudades el mercado está por encima y la alarma no te consigue un departamento. Igual conviene verla antes de firmar, no después del segundo ajuste.",
         "Si tu depósito real es menor que 996.000 porque hay Ganancias, un préstamo o la cuota del gremio, cargá ese depósito. Usar el neto «ideal» de la calculadora de sueldo cuando el recibo trae más descuentos deja el porcentaje del alquiler optimista. La página no se conecta al recibo ni al contrato.",
       ],

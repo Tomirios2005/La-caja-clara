@@ -7,6 +7,11 @@ export type GuideSection = {
 import { GUIDE_TAILS } from "./guide-tails";
 import { EXTRA_GUIDE_SECTIONS, MORE_CALCULATORS, NEW_GUIDES } from "./guides-more";
 
+const LCT = {
+  label: "Ley de Contrato de Trabajo 20.744, texto actualizado (argentina.gob.ar)",
+  href: "https://www.argentina.gob.ar/normativa/nacional/ley-20744-25552/actualizacion",
+};
+
 export type Guide = {
   slug: string;
   title: string;
@@ -17,6 +22,8 @@ export type Guide = {
   /** Última revisión del contenido, AAAA-MM-DD. Actualizala cuando cambie el texto. */
   updated?: string;
   sections: GuideSection[];
+  /** Documentos oficiales que respaldan la guía. */
+  sources?: { label: string; href: string }[];
   related: { label: string; slug: string }[];
 };
 
@@ -87,8 +94,8 @@ export const GUIDES: Guide[] = [
       {
         h: "Un ejemplo por encima del tope",
         paragraphs: [
-          "La referencia de noviembre de 2026 que usa Caja Clara es una base máxima de $4.861.685. No sale de una serie que se refresque sola: es el valor publicado para ese mes. Si la calculadora de sueldo muestra otro número, usá ese.",
-          "Con un bruto de $6.000.000, el 17% no se aplica sobre seis millones. Se aplica sobre el tope: alrededor de $826.486 de aportes. El neto estimado, sin sindicato y sin Ganancias, queda cerca de $5.173.500. Si alguien te dice que «de seis millones te sacan el 17% entero», está contando más de un millón de pesos de más.",
+          "La referencia de {{baseMes}} que usa Caja Clara es una base máxima de ${{baseMax}}. No sale de una serie que se refresque sola: es el valor publicado para ese mes. Si la calculadora de sueldo muestra otro número, usá ese.",
+          "Con un bruto de $6.000.000, el 17% no se aplica sobre seis millones. Se aplica sobre el tope: alrededor de ${{aporteTope}} de aportes. El neto estimado, sin sindicato y sin Ganancias, queda cerca de ${{netoAlto}}. Si alguien te dice que «de seis millones te sacan el 17% entero», está descontando unos ${{demasTope}} de más.",
         ],
       },
       {
@@ -113,7 +120,7 @@ export const GUIDES: Guide[] = [
       {
         h: "Un piso, no una oferta",
         paragraphs: [
-          "El salario mínimo, vital y móvil es el piso que fija el Consejo Nacional del Empleo, la Productividad y el Salario Mínimo, Vital y Móvil para los trabajadores registrados comprendidos en la ley de contrato de trabajo. Caja Clara lo lee de la serie oficial de la Secretaría de Trabajo. En la referencia de noviembre de 2026 es $398.800 por mes y $1.994 la hora. Si la calculadora muestra otro valor, es porque la serie ya publicó uno nuevo: usá el de la pantalla.",
+          "El salario mínimo, vital y móvil es el piso que fija el Consejo Nacional del Empleo, la Productividad y el Salario Mínimo, Vital y Móvil para los trabajadores registrados comprendidos en la ley de contrato de trabajo. Caja Clara lo lee de la serie oficial de la Secretaría de Trabajo. En la referencia de {{mes}} es ${{smvm}} por mes y ${{horaSmvm}} la hora. Si la calculadora muestra otro valor, es porque la serie ya publicó uno nuevo: usá el de la pantalla.",
           "Tu convenio puede pagar más. El SMVM no reemplaza la escala del gremio. Si el básico de convenio está por encima, el que manda para tu categoría es el convenio. Si una oferta está por debajo del mínimo y es un empleo de jornada completa registrado, la calculadora lo marca para que lo veas antes de discutir el neto.",
         ],
       },
@@ -121,7 +128,7 @@ export const GUIDES: Guide[] = [
         h: "Por qué a veces un recibo legal queda debajo",
         paragraphs: [
           "Jornada parcial, un mes de alta a mitad de período o un jornal con horas que no llegan a la mensualización pueden dejar un bruto menor que el SMVM mensual sin que eso, por sí solo, diga que el empleo está mal liquidado. La alerta del sitio es una comparación contra el mínimo mensual de jornada completa. No es un dictamen.",
-          "El mínimo es bruto, no neto. Después se le aplican los mismos aportes. Un SMVM de $398.800 deja cerca de $331.000 en mano con el 17%, antes de otros descuentos. Comparar el mínimo contra un alquiler usando el bruto es el mismo error de siempre: el porcentaje queda corto.",
+          "El mínimo es bruto, no neto. Después se le aplican los mismos aportes. Un SMVM de ${{smvm}} deja cerca de ${{smvmNeto}} en mano con el 17%, antes de otros descuentos. Comparar el mínimo contra un alquiler usando el bruto es el mismo error de siempre: el porcentaje queda corto.",
         ],
       },
     ],
@@ -194,18 +201,20 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "vacaciones",
+    updated: "2026-12-22",
     title: "Cuántos días de vacaciones corresponden por antigüedad",
-    dek: "La ley de contrato de trabajo los cuenta en días corridos. Caja Clara no los convierte en plata: el recibo de vacaciones tiene sus propios códigos.",
-    minutes: 7,
+    dek: "La escala de la ley, cómo se paga cada día y qué cambió en 2026 con la reforma laboral.",
+    minutes: 4,
     related: [
       { label: "El aguinaldo", slug: "aguinaldo-sac" },
       { label: "Sueldo o factura", slug: "sueldo-o-factura" },
     ],
+    sources: [LCT],
     sections: [
       {
         h: "La escala de la ley",
         paragraphs: [
-          "El artículo 150 de la ley de contrato de trabajo fija un mínimo de días corridos según la antigüedad, cuando se cumplió el requisito de tiempo trabajado en el año:",
+          "El artículo 150 de la Ley de Contrato de Trabajo fija un mínimo de días corridos según la antigüedad que tengas al 31 de diciembre del año al que corresponden las vacaciones. La reforma laboral de 2026 (Ley 27.802) no cambió esta escala:",
         ],
         items: [
           "Hasta 5 años de antigüedad: 14 días corridos.",
@@ -215,17 +224,35 @@ export const GUIDES: Guide[] = [
         ],
       },
       {
-        h: "Días corridos, y un mínimo de trabajo en el año",
+        h: "Si entraste a mitad de año",
         paragraphs: [
-          "Son días corridos, no hábiles. Un convenio puede mejorarlos. No puede dejarlos por debajo de esta escala para quien está alcanzado por la ley. Para tener derecho al período completo hace falta haber trabajado, como mínimo, la mitad de los días hábiles del año. Si no se llega a eso, corresponde un día de vacaciones cada veinte días trabajados.",
-          "La retribución de las vacaciones se paga antes de que empiecen. No es un «plus» con un porcentaje único en todo el país: es la remuneración del período, y algunos convenios agregan un extra con otro nombre. Caja Clara no calcula ese recibo. Sumar «el sueldo dividido 30 por 14» ignora la forma en que tu empleador mensualiza y los códigos que integran.",
+          "Para tener el período completo hay que haber trabajado, como mínimo, la mitad de los días hábiles del año (artículo 151). Si no llegás, corresponde un día de descanso por cada 20 días de trabajo efectivo (artículo 153). Con 80 días trabajados, por ejemplo, son 4 días de vacaciones.",
         ],
       },
       {
-        h: "Cómo se cruzan con el aguinaldo y con facturar",
+        h: "Qué cambió en 2026",
         paragraphs: [
-          "La paga de vacaciones es remuneración. Si cae en el semestre, puede ser la mejor remuneración mensual y empujar el SAC. Conviene mirar el recibo de ese mes antes de cargar «el básico» en la calculadora de aguinaldo.",
-          "Quien factura no tiene estos días pagos. Para comparar un sueldo con una tarifa, el año del freelance tiene que reservar ese tiempo adentro del neto deseado o aceptar que esas semanas no entran plata. La calculadora de tarifa no lo hace sola: hay que subirlo al neto o bajar las horas facturables.",
+          "El artículo 154, con la redacción vigente, mantiene el período general entre el 1 de octubre y el 30 de abril, y suma margen para acordar:",
+        ],
+        items: [
+          "Empleador y trabajador pueden acordar que las vacaciones se tomen fuera de ese período.",
+          "También pueden acordar partirlas, siempre que cada tramo tenga 7 días o más.",
+          "La fecha de inicio se avisa por escrito con al menos 30 días de anticipación, salvo que el convenio tenga otro sistema.",
+          "Si no salen todos a la vez, a cada persona le tiene que tocar en temporada de verano al menos una vez cada tres años.",
+        ],
+      },
+      {
+        h: "Cuánto se paga cada día",
+        paragraphs: [
+          "Con sueldo mensual, el artículo 155 divide el sueldo por 25, no por 30. Un bruto de $1.200.000 da $48.000 por día: 14 días son $672.000 brutos. Ese importe reemplaza el sueldo de los días que no trabajás; no se suma entero al sueldo del mes. La diferencia a favor aparece porque el día de vacaciones se divide por 25.",
+          "Si cobrás por día o por hora, se toma lo que te correspondía en la jornada anterior a salir. Si tenés comisiones u otros variables, se promedian. El pago tiene que estar hecho al empezar el descanso. Sobre ese bruto también se descuentan aportes, y tu convenio puede mejorar los días o la paga: en ese caso manda el convenio.",
+        ],
+      },
+      {
+        h: "El cruce con el aguinaldo y con facturar",
+        paragraphs: [
+          "La paga de vacaciones es remuneración. Si cae en el semestre, puede hacer que ese mes sea el más alto y empujar el aguinaldo. Antes de cargar el básico en la calculadora de aguinaldo, mirá el recibo de ese mes.",
+          "Quien factura no tiene estos días pagos. Para comparar un sueldo con una tarifa, hay que subir el neto deseado o bajar las horas facturables del año.",
         ],
       },
     ],

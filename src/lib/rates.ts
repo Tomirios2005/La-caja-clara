@@ -1,13 +1,30 @@
-/** Respaldo de noviembre 2026. El valor vivo sale de la serie oficial 57.1. */
+/**
+ * Base imponible máxima por mes devengado. No hay serie automática: cuando ANSES
+ * publica la resolución del mes, se agrega una línea acá.
+ */
+export const BASES_MAX: Record<string, number> = {
+  "2026-11": 4_861_685.38,
+  /** Resolución ANSES 327/2026, B.O. 1/12/2026. */
+  "2026-12": 4_967_183.95,
+};
+
+/** La base del mes pedido (AAAA-MM) o, si todavía no está cargada, la última anterior. */
+export function baseMaxDe(month: string) {
+  const keys = Object.keys(BASES_MAX).sort();
+  const key = keys.filter((k) => k <= month).pop() ?? keys[0];
+  return { month: key, value: BASES_MAX[key] };
+}
+
+/** Respaldo de diciembre 2026. El valor vivo sale de la serie oficial 57.1. */
 export const RATES = {
-  vigencia: "noviembre 2026",
-  smvm: 398_800,
-  horaSmvm: 1_994,
+  vigencia: "diciembre 2026",
+  smvm: 406_400,
+  horaSmvm: 2_032,
   jubilacion: 0.11,
   pami: 0.03,
   obraSocial: 0.03,
-  /** Estimación de La Nación (13 oct 2026) para la base de noviembre. */
-  baseMax: 4_861_685,
+  baseVigencia: "diciembre 2026",
+  baseMax: 4_967_183.95,
   contribucionPatronalAlta: 0.204,
   contribucionPatronalResto: 0.18,
   sindicatoSugerido: 0.02,
