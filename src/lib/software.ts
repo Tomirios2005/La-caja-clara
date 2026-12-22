@@ -22,8 +22,8 @@ export const GESTION_PRO = {
    * trialUrl vacío = la página muestra "próximamente".
    */
   trialUrl: "/descargas/gestion-pro",
-  trialFile: "GestionPro-Setup-1.3.1.exe",
-  trialVersion: "1.3.1",
+  trialFile: "GestionPro-Setup-1.3.2.exe",
+  trialVersion: "1.3.2",
   trialDays: 15,
 };
 
