@@ -86,14 +86,14 @@ function GestionProPage() {
               href="#planes"
               className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-line px-4 font-medium hover:border-brass"
             >
-              Ver los planes
+              Ver el precio
             </a>
           </section>
         </div>
 
         <section id="planes" className="mt-10 scroll-mt-20">
-          <h2 className="font-serif text-2xl">Planes</h2>
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <h2 className="font-serif text-2xl">Precio</h2>
+          <div className="mt-4 grid gap-4 md:max-w-sm">
             {LICENSE_PLANS.map((plan) => (
               <div
                 key={plan.id}
@@ -132,7 +132,7 @@ function GestionProPage() {
         <section className="mt-10">
           <h2 className="font-serif text-2xl">Cómo se activa</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed">
-            <li>Elegís un plan, entrás con Google y cargás los datos del negocio.</li>
+            <li>Tocás Comprar, entrás con Google y cargás los datos del negocio.</li>
             <li>
               Pagás con Mercado Pago. Al volver aparece la clave, y queda guardada en Mi cuenta.
             </li>
